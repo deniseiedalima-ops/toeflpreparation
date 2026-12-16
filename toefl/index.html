@@ -301,6 +301,24 @@ body.prova .cw input{background:#f4f7fa;border-bottom-color:#2c5d80}
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:9px 6px;border-bottom:1px solid #eee}th{font-size:12px;color:var(--muted);font-weight:500}
 .center{text-align:center}.mt{margin-top:14px}
 @media(max-width:600px){.hero h1{font-size:26px}.bar .nm{width:38%}}
+
+/* ===== Visual TOEFL 2026 (fora da prova) ===== */
+:root{--bg:#f4f6f8;--card:#2c5d80;--ink:#1f2a33;--muted:#5b6670;--line:#dde3e8;--orange:#2c5d80;}
+body{font-family:'Roboto',system-ui,sans-serif}
+h1,h2,h3{font-family:'Roboto',system-ui,sans-serif;font-weight:500;letter-spacing:-.01em}
+.brand{color:#2c5d80;font-weight:700}
+.hero{background:#2c5d80;border-radius:12px;padding:26px 28px}
+.hero h1{font-weight:700}.hero p{color:#dbe6ee}.hero b{color:#fff;font-weight:700}
+.btn{border-radius:8px}.btn.dark{background:#1f3f58}
+.tabs{background:#e6ebef;border-radius:10px}.tab{border-radius:8px}.tab.on{color:#2c5d80;font-weight:700}
+.skillhead h2{font-size:22px;font-weight:700}.sk-tasks{font-size:13px;color:var(--muted);margin-top:2px}
+.slot{border-radius:10px;border:1px solid var(--line);border-top:4px solid #2c5d80;box-shadow:0 1px 2px rgba(16,40,60,.05)}
+.slot:hover:not(:disabled){border-color:#2c5d80;box-shadow:0 4px 14px rgba(16,40,60,.10)}
+.slot:disabled{border-top:1px dashed var(--line)}
+.slot .m{color:#2c5d80;font-weight:500}.slot:disabled .m{color:var(--muted)}
+.slot.big{background:#2c5d80;border-color:#2c5d80}.slot.big .m{color:#dbe6ee}
+.card{border-radius:12px}
+.timer.low{color:#c0394b}
 </style>
 </head>
 <body>
@@ -1525,7 +1543,8 @@ function renderHome() {
   let h = '';
   ORDEM.forEach(sec => {
     const cfg = SECOES[sec];
-    h += `<div class="skillrow"><div class="skillhead"><h2>${cfg.emoji} ${cfg.nome}</h2><span>${cfg.tempo ? Math.round(cfg.tempo / 60) + ' min' : '≈ 8 min'}</span></div><div class="grid">`;
+    const TAREFAS = { reading: 'Complete the Words · Read in Daily Life · Read an Academic Passage', listening: 'Choose a Response · Conversation · Announcement · Academic Talk', writing: 'Build a Sentence · Write an Email · Academic Discussion', speaking: 'Listen and Repeat · Take an Interview' };
+    h += `<div class="skillrow"><div class="skillhead"><div><h2>${cfg.emoji} ${cfg.nome}</h2><div class="sk-tasks">${TAREFAS[sec] || ''}</div></div><span>${cfg.tempo ? Math.round(cfg.tempo / 60) + ' min' : '≈ 8 min'}</span></div><div class="grid">`;
     Object.entries(BANCO[sec]).forEach(([id, s]) => {
       const n = itensDaSecao(sec, id); const u = ultimoResultado(id);
       const nota = u ? (u[sec] != null ? `Última nota: ${u[sec].toFixed(1)}` : `Feito em ${u.data}`) : '';
