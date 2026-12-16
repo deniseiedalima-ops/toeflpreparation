@@ -898,8 +898,19 @@ const BANCO = {
   },
 };
 
+/* Listening exclusivo do Simulado 1: base do Listening 1 + palestras com áudio da Denise */
+BANCO.listening.LS1 = { titulo: 'Listening · Simulado 1', oculto: true, modulos: {
+  base: [...BANCO.listening.L1.modulos.base,
+    { tipo: 'palestra', cabecalho: 'Listen to part of a lecture in a history of the English language class.', audio: 'audios/listening/sim1-historia-do-ingles.mp3', transcricao: '',
+      questoes: [
+        { enunciado: 'What is the purpose of the lecture?', opcoes: ['To consider the evolution and complexity of the English language', 'To detail the role of Norman French in the development of Old English', 'To identify the events leading to the rise of an English-speaking aristocracy', 'To discuss the influence of trade and colonial expansion on the English language'], correta: 0 },
+        { enunciado: 'What does the existence of words like “cow” and “beef” illustrate?', opcoes: ['How Old English replaced Norman French', 'How words from different languages started to coexist', 'How French words were not only used in legal matters', 'How English words became dominant in Europe'], correta: 1 },
+      ] },
+  ],
+  dificil: BANCO.listening.L1.modulos.dificil, facil: BANCO.listening.L1.modulos.facil } };
+
 const COMPLETOS = [
-  { id: 'C1', titulo: 'Simulado Completo 1', reading: 'R1', listening: 'L1', writing: 'W1', speaking: 'S1' },
+  { id: 'C1', titulo: 'Simulado Completo 1', reading: 'R1', listening: 'LS1', writing: 'W1', speaking: 'S1' },
   { id: 'C2', titulo: 'Simulado Completo 2', reading: 'R2', listening: 'L2', writing: 'W2', speaking: 'S2' },
   { id: 'C3', titulo: 'Simulado Completo 3', reading: '', listening: '', writing: '', speaking: '' },
   { id: 'C4', titulo: 'Simulado Completo 4', reading: '', listening: '', writing: '', speaking: '' },
@@ -1665,7 +1676,7 @@ function renderHome() {
     const cfg = SECOES[sec];
     const TAREFAS = { reading: 'Complete the Words · Read in Daily Life · Read an Academic Passage', listening: 'Choose a Response · Conversation · Announcement · Academic Talk', writing: 'Build a Sentence · Write an Email · Academic Discussion', speaking: 'Listen and Repeat · Take an Interview' };
     h += `<div class="skillrow"><div class="skillhead"><div><h2>${cfg.emoji} ${cfg.nome}</h2><div class="sk-tasks">${TAREFAS[sec] || ''}</div></div><span>${cfg.tempo ? Math.round(cfg.tempo / 60) + ' min' : '≈ 8 min'}</span></div><div class="grid">`;
-    Object.entries(BANCO[sec]).forEach(([id, s]) => {
+    Object.entries(BANCO[sec]).filter(([, s]) => !s.oculto).forEach(([id, s]) => {
       const n = itensDaSecao(sec, id); const u = ultimoResultado(id);
       const nota = u ? (u[sec] != null ? `Última nota: ${u[sec].toFixed(1)}` : `Feito em ${u.data}`) : '';
       h += `<button class="slot" ${n ? '' : 'disabled'} data-sec="${sec}" data-id="${id}"><div><div class="t">${esc(s.titulo)}</div>${s.demo ? '<span class="tag">demo</span>' : ''}</div>
