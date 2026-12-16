@@ -324,6 +324,8 @@ h1,h2,h3{font-family:'Roboto',system-ui,sans-serif;font-weight:500;letter-spacin
 .rp-line{margin-top:12px}.rp-line>span{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#7b8690;font-weight:700;margin-bottom:3px}
 .rp-line>div{font-size:17px;line-height:1.7}
 .w-ok{color:#1e6b35;background:#eef8ef;border-radius:4px;padding:0 3px}.w-miss{color:#9b2333;background:#fdf0f1;border-radius:4px;padding:0 3px;text-decoration:underline wavy #e3a1a9}
+.dica-pron{max-width:620px;margin:12px auto 0;background:#fffaf0;border:1px solid #f1d6a6;border-radius:12px;padding:12px 16px;text-align:left;font-size:15px}
+.dica-pron .dp-h{font-weight:700;color:#8a5a12;margin-bottom:4px}.dica-pron p{margin:4px 0}.dica-pron b.str{color:#2c5d80}
 </style>
 </head>
 <body>
@@ -829,8 +831,30 @@ const BANCO = {
           { texto: 'Some people believe students should spend a year working before going to university. What do you think?', audio: '' },
         ] },
     ] },
-    S3: { titulo: 'Speaking 3', itens: [] },
-    S4: { titulo: 'Speaking 4', itens: [] },
+    S3: { titulo: 'Speaking 3', itens: [
+      { tipo: 'repetir', cenario: "You are learning to use a stop-motion animation station. Listen to the media tutor and repeat what the tutor says. Repeat only once.", cena: "🎬 📷 🧸 🎞️", imagem: '',
+        frases: [
+          {"texto": "The camera faces the marked tabletop.", "audio": "audios/speaking/rep-stopmotion-s01.mp3", "tempo": 8, "ajuda": "Sentence: The camera faces the marked tabletop.\nTwo groups: “The camera faces” / “the marked tabletop”. The -ed of “marked” runs into the t- of “tabletop”, so learners often say “mark tabletop”; also keep the extra syllable in “faces”. Stress falls on CAMera, FACes, MARKED and TABletop."},
+          {"texto": "The model begins inside the square.", "audio": "audios/speaking/rep-stopmotion-s02.mp3", "tempo": 8, "ajuda": "Sentence: The model begins inside the square.\nTwo groups: “The model begins” / “inside the square”. “Model” has a weak second syllable (MOD-l), not “mo-DEL”; “begins” ends in a /z/ sound that links into “inside” (“begin-zinside”). Stress falls on MODel, beGINS, inSIDE and SQUARE."},
+          {"texto": "Take the first frame without moving it.", "audio": "audios/speaking/rep-stopmotion-s03.mp3", "tempo": 8, "ajuda": "Sentence: Take the first frame without moving it.\nTwo groups: “Take the first frame” / “without moving it”. In “first frame” the -st goes straight into the f-, with no extra vowel (not “firsty frame”); “moving it” links into “movin-git”. Stress falls on TAKE, FIRST, FRAME, withOUT and MOVing."},
+          {"texto": "Move the model a small distance before taking another frame.", "audio": "audios/speaking/rep-stopmotion-s04.mp3", "tempo": 10, "ajuda": "Sentence: Move the model a small distance before taking another frame.\nThree groups: “Move the model” / “a small distance” / “before taking another frame”. The little “a” before “small” is easy to drop — keep a short /ə/; “distance” is stressed on the first syllable. Stress falls on MOVE, MODel, SMALL, DIStance, beFORE, TAKing, aNOTHer and FRAME."},
+          {"texto": "Keep hands outside the camera view when each frame is captured.", "audio": "audios/speaking/rep-stopmotion-s05.mp3", "tempo": 10, "ajuda": "Sentence: Keep hands outside the camera view when each frame is captured.\nTwo groups: “Keep hands outside the camera view” / “when each frame is captured”. “Hands” links into “outside” (“hand-zoutside”); “captured” has only two syllables, CAP-churd — the -ed is just a /d/, not “captur-ed”. Stress falls on KEEP, HANDS, outSIDE, CAMera, VIEW, EACH, FRAME and CAPtured."},
+          {"texto": "The preview plays the still frames together so you can check whether the movement appears smooth.", "audio": "audios/speaking/rep-stopmotion-s06.mp3", "tempo": 12, "ajuda": "Sentence: The preview plays the still frames together so you can check whether the movement appears smooth.\nThree groups: “The preview plays the still frames together” / “so you can check” / “whether the movement appears smooth”. “Still frames” flows as one unit (“stil-frames”); “smooth” ends in a soft, voiced th — not “smoot”. Stress falls on PREview, PLAYS, STILL, FRAMES, toGETHer, CHECK, MOVEment, apPEARS and SMOOTH."},
+          {"texto": "Save the short practice sequence before clearing the table and leave the camera in its marked position for the next group.", "audio": "audios/speaking/rep-stopmotion-s07.mp3", "tempo": 15, "ajuda": "Sentence: Save the short practice sequence before clearing the table and leave the camera in its marked position for the next group.\nFour groups: “Save the short practice sequence” / “before clearing the table” / “and leave the camera in its marked position” / “for the next group”. Long sentence: keep the rhythm by stressing only the key words; “marked” is one syllable (/markt/) and “next group” keeps the -xt lightly before the g-. Stress falls on SAVE, SHORT, PRACtice, SEquence, CLEARing, TAble, LEAVE, CAMera, MARKED, poSItion, NEXT and GROUP."},
+        ] },
+    ] },
+    S4: { titulo: 'Speaking 4', itens: [
+      { tipo: 'repetir', cenario: "You are attending an introduction to a campus password manager. Listen to the IT tutor and repeat what the tutor says. Repeat only once.", cena: "💻 🔐 🗝️ 👩‍🏫", imagem: '',
+        frases: [
+          {"texto": "The demonstration vault contains sample accounts.", "audio": "audios/speaking/rep-password-s01.mp3", "tempo": 8, "ajuda": "Sentence: The demonstration vault contains sample accounts.\nTwo groups: “The demonstration vault” / “contains sample accounts”. The long word “demonstration” tempts learners to say “demo”, and the -nts at the end of “accounts” often loses its -s. Stress falls on demonSTRAtion, VAULT, conTAINS, SAMple and acCOUNTS."},
+          {"texto": "Open the entry marked Training Website.", "audio": "audios/speaking/rep-password-s02.mp3", "tempo": 8, "ajuda": "Sentence: Open the entry marked Training Website.\nTwo groups: “Open the entry” / “marked Training Website”. “Marked” is one syllable (/markt/), not “mark-ed”; “website” is stressed on the first part. Stress falls on OPen, ENtry, MARKED, TRAINing and WEBsite."},
+          {"texto": "The hidden field stores a practice password.", "audio": "audios/speaking/rep-password-s03.mp3", "tempo": 8, "ajuda": "Sentence: The hidden field stores a practice password.\nTwo groups: “The hidden field” / “stores a practice password”. “Hidden” sounds like HID-n (almost no vowel before the n); “field” ends in a dark l, and “stores a” links into “store-za”. Stress falls on HIDden, FIELD, STORES, PRACtice and PASSword."},
+          {"texto": "Use the copy button instead of reading the password aloud.", "audio": "audios/speaking/rep-password-s04.mp3", "tempo": 10, "ajuda": "Sentence: Use the copy button instead of reading the password aloud.\nTwo groups: “Use the copy button” / “instead of reading the password aloud”. “Button” often sounds like “BU’n” in American English; “instead of” links (“insted-dov”), and “aloud” starts with a weak /ə/. Stress falls on USE, COPy, BUTton, inSTEAD, READing, PASSword and aLOUD."},
+          {"texto": "The tutor has set the clipboard to clear after this practice interval.", "audio": "audios/speaking/rep-password-s05.mp3", "tempo": 10, "ajuda": "Sentence: The tutor has set the clipboard to clear after this practice interval.\nTwo groups: “The tutor has set the clipboard” / “to clear after this practice interval”. “Clipboard” sounds like CLIP-bord; “interval” is stressed on the first syllable, IN-ter-vl. Stress falls on TUtor, SET, CLIPboard, CLEAR, AFter, PRACtice and INterval."},
+          {"texto": "Only add a new sample entry after the tutor confirms the vault is open.", "audio": "audios/speaking/rep-password-s06.mp3", "tempo": 12, "ajuda": "Sentence: Only add a new sample entry after the tutor confirms the vault is open.\nThree groups: “Only add a new sample entry” / “after the tutor confirms” / “the vault is open”. Link the small words: “add a” (“adda”) and “vault is open” (“vaul-tiz-open”). Stress falls on ONly, ADD, NEW, SAMple, ENtry, TUtor, conFIRMS, VAULT and OPen."},
+          {"texto": "Never enter your real account details in this demo vault, because it is shown on the screen.", "audio": "audios/speaking/rep-password-s07.mp3", "tempo": 15, "ajuda": "Sentence: Never enter your real account details in this demo vault, because it is shown on the screen.\nThree groups: “Never enter your real account details” / “in this demo vault” / “because it is shown on the screen”. “Never enter” links (“neve-renter”); “details” ends in /lz/, and “shown” has a long o (SHOWN, not “shon”). Stress falls on NEVer, ENter, REAL, acCOUNT, DEtails, DEmo, VAULT, SHOWN and SCREEN."},
+        ] },
+    ] },
   },
 };
 
@@ -986,14 +1010,15 @@ async function tocar(src, texto, vozPadrao = 'nova') {
 /* ---------- Atividade de Listen and Repeat: transcrição na hora + comparação ---------- */
 const palavrasDe = t => String(t || '').toLowerCase().replace(/[’']/g, "'").replace(/[^a-z0-9' ]+/g, ' ').split(/\s+/).filter(Boolean);
 function compararFrase(certa, dita) {
-  const A = String(certa).split(/\s+/).filter(Boolean), a = A.map(w => palavrasDe(w).join('')), b = palavrasDe(dita);
+  const A = String(certa).split(/\s+/).filter(Boolean), a = A.map(w => palavrasDe(w).join('')), b0 = palavrasDe(dita), alvo = new Set(a), b = [];
+  for (let k = 0; k < b0.length; k++) { if (k + 1 < b0.length && !alvo.has(b0[k]) && alvo.has(b0[k] + b0[k + 1])) { b.push(b0[k] + b0[k + 1]); k++; } else b.push(b0[k]); }
   const L = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
   for (let i = a.length - 1; i >= 0; i--) for (let j = b.length - 1; j >= 0; j--) L[i][j] = a[i] === b[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
   const ok = new Array(a.length).fill(false); let i = 0, j = 0, acertos = 0;
   while (i < a.length && j < b.length) { if (a[i] === b[j]) { ok[i] = true; acertos++; i++; j++; } else if (L[i + 1][j] >= L[i][j + 1]) i++; else j++; }
   return { html: A.map((w, k) => `<span class="${ok[k] ? 'w-ok' : 'w-miss'}">${esc(w)}</span>`).join(' '), acertos, total: a.length };
 }
-async function feedbackRepetir(blob, texto, tela) {
+async function feedbackRepetir(blob, texto, tela, ajuda) {
   const st = $('stage'); if (!st) return;
   let box = $('rp-fb'); if (!box) { box = document.createElement('div'); box.id = 'rp-fb'; box.className = 'rp-fb'; st.appendChild(box); }
   const url = URL.createObjectURL(blob);
@@ -1011,8 +1036,17 @@ async function feedbackRepetir(blob, texto, tela) {
     <div class="rp-line"><span>O que entendemos da sua fala</span><div>“${esc(dita || '—')}”</div></div>
     <p class="mt"><b>${c.acertos} de ${c.total} palavras</b> · ${msg}</p>
     <p class="note">A transcrição é automática: se ela errou algo que você falou certo, pode ser sinal de pronúncia pouco clara.</p>
+    ${pct < 100 ? dicaHTML(ajuda) : ''}
     <div class="mt">${tentar}</div>`;
   ligarDeNovo(tela);
+  const db = $('dp-box'); if (db && pct < 100) db.parentElement.style.display = 'none';
+}
+
+function dicaHTML(aj) {
+  if (!aj) return '';
+  const linhas = String(aj).split('\n').map(l => l.trim()).filter(Boolean);
+  const fmt = l => esc(l).replace(/\b([A-Z]{2,}[a-z]*)\b/g, '<b class="str">$1</b>');
+  return `<div class="dica-pron"><div class="dp-h">💡 Como falar esta frase</div>${linhas.map(l => `<p>${fmt(l)}</p>`).join('')}</div>`;
 }
 function ligarDeNovo(tela) { const b = $('rp-again'); if (b) b.onclick = () => { if (state.telas[state.iTela] === tela) renderTela(); }; }
 
@@ -1297,9 +1331,15 @@ function renderTela() {
       if ($('rt-mic')) $('rt-mic').classList.remove('on');
       if ($('ab-st')) $('ab-st').textContent = '✅ Resposta gravada.';
       btn.disabled = false;
-      if (!simul && rep && blob) feedbackRepetir(blob, item.texto, tela);
+      if (!simul && rep && blob) feedbackRepetir(blob, item.texto, tela, item.ajuda);
       if (state.modo === 'completo') setTimeout(() => { if (!state.cancelado && state.telas[state.iTela] === tela) avancar(false); }, 1200);
     };
+    if (rep && item.ajuda && state.modo !== 'completo') {
+      const d = document.createElement('div'); d.className = 'center';
+      d.innerHTML = '<button class="btn ghost sm" id="dp-btn">💡 Ver dica de pronúncia</button><div id="dp-box" style="display:none"></div>';
+      st.appendChild(d);
+      $('dp-btn').onclick = () => { const bx = $('dp-box'); if (!bx.innerHTML) bx.innerHTML = dicaHTML(item.ajuda); bx.style.display = bx.style.display === 'none' ? '' : 'none'; };
+    }
     if (state.modo === 'completo') setTimeout(() => { const b = $('ab-play'); if (b && b.style.display !== 'none' && state.telas[state.iTela] === tela) b.click(); }, 900);
   }
 }
