@@ -104,6 +104,11 @@ Sem isso, o aluno ouve e baixa as gravações no resultado para mandar pelo What
 - **Simulados** (aba 📝 Simulados): as gravações vão para você. No **Painel da professora → 🎙️ Speaking para avaliar**, ouça cada resposta, leia a transcrição (e a análise de pronúncia da Azure, se ativada), dê uma nota de 0 a 5 (passe o mouse no número para ver o critério) e escreva o feedback. A banda de Speaking e o total são calculados sozinhos e aparecem para o aluno.
 - A plataforma cria sozinha as colunas novas na base de resultados (Modo, Gravações, Build a Sentence, E-mail, Discussão, L&R média, Interview média, CEFR e Total 0–120).
 
+## Vocabulary e Grammar
+
+- **📚 Vocabulary:** 2 palavras ou expressões B1–B2 por dia (troca à meia-noite de Fortaleza), com definição, link para o Cambridge Dictionary, tradução, exemplo, uma questão e um espaço para o aluno criar a própria frase (a IA confere o uso). O banco fica em `toefl/estudo-vocab.js` (60 itens = 30 dias, depois recomeça). Para acrescentar, copie um bloco e mantenha o total par.
+- **🧩 Grammar:** questões aleatórias e diretas sobre artigos, many/much, few/little, so/such, such as/like/as, also/too/either, tempos verbais, gerúndio e infinitivo. Depois de cada questão aparece o tópico, a explicação em português e 2 exemplos de onde isso cai no TOEFL. O banco fica em `toefl/estudo-grammar.js` (a primeira opção de cada questão é a certa; a tela embaralha).
+
 ## Áudios do Listening e do Speaking
 A plataforma escolhe o áudio nesta ordem:
 1. **Arquivo MP3 gravado por você**, quando a questão tem um `audio` (ex.: `audio: '/audios/L2-conversa.mp3'`). Os arquivos ficam na pasta `audios/` do repositório.

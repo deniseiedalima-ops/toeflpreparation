@@ -579,6 +579,28 @@ Máximo de 5 correções por texto. Mantenha a ordem dos itens recebidos.`;
   return JSON.parse(j.choices[0].message.content);
 }
 
+/* ---------- Vocabulary: confere a frase que o aluno criou ---------- */
+async function vocab(body) {
+  if (!env('OPENAI_API_KEY')) throw new Error('IA desligada');
+  const texto = String(body.texto || '').slice(0, 600);
+  if (!texto.trim()) throw new Error('Frase vazia');
+  const r = await fetch('https://api.openai.com/v1/chat/completions', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${env('OPENAI_API_KEY')}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      model: env('OPENAI_MODEL') || 'gpt-4o-mini', temperature: 0.2, response_format: { type: 'json_object' },
+      messages: [
+        { role: 'system', content: 'Você é professora de inglês de alunos brasileiros (nível B1–B2). O aluno escreveu uma frase usando uma palavra ou expressão nova. Diga se a palavra foi usada corretamente e com naturalidade, e aponte erros de inglês importantes. Responda SOMENTE com JSON: {"ok":true|false,"comentario":"1 a 2 frases em português, acolhedoras e diretas","sugestao":"a frase do aluno corrigida ou mais natural, em inglês (vazio se já estiver ótima)"}. "ok" é true só se a palavra/expressão estiver usada corretamente.' },
+        { role: 'user', content: JSON.stringify({ palavra: String(body.palavra || ''), significado: String(body.definicao || ''), frase_do_aluno: texto }) },
+      ],
+    }),
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error('IA: ' + ((j.error && j.error.message) || r.status));
+  const o = JSON.parse(j.choices[0].message.content);
+  return { ok: !!o.ok, comentario: String(o.comentario || ''), sugestao: String(o.sugestao || '') };
+}
+
 /* ---------- Writing: correção automática (0–5 por tarefa) ---------- */
 async function corrigir(body, sessao) {
   if (!env('OPENAI_API_KEY')) throw new Error('Correção automática desligada (falta OPENAI_API_KEY)');
@@ -731,6 +753,7 @@ module.exports = async (req, res) => {
     }
     if (acao === 'pronuncia') return res.status(200).json(await avaliarPronuncia(body));
     if (acao === 'transcrever') return res.status(200).json(await transcrever(body));
+    if (acao === 'vocab') return res.status(200).json(await vocab(body));
     if (acao === 'corrigir') return res.status(200).json(await corrigir(body, sessao));
     if (acao === 'gravacao') return res.status(200).json(await salvarGravacao(body, sessao));
     if (['painel', 'cadastrar', 'speakingPendentes', 'speakingDe', 'avaliarSpeaking'].includes(acao)) {

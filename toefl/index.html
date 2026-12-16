@@ -326,6 +326,21 @@ h1,h2,h3{font-family:'Roboto',system-ui,sans-serif;font-weight:500;letter-spacin
 .w-ok{color:#1e6b35;background:#eef8ef;border-radius:4px;padding:0 3px}.w-miss{color:#9b2333;background:#fdf0f1;border-radius:4px;padding:0 3px;text-decoration:underline wavy #e3a1a9}
 .dica-pron{max-width:620px;margin:12px auto 0;background:#fffaf0;border:1px solid #f1d6a6;border-radius:12px;padding:12px 16px;text-align:left;font-size:15px}
 .dica-pron .dp-h{font-weight:700;color:#8a5a12;margin-bottom:4px}.dica-pron p{margin:4px 0}.dica-pron b.str{color:#2c5d80}
+.vc-top{margin:4px 0 12px}.vc-h{font-size:24px;font-weight:700;margin:4px 0}
+.vc-card{padding:22px 24px}.vc-word{font-size:30px;font-weight:700;color:#2c5d80}.vc-meta{margin:4px 0 8px}
+.vc-sec{margin-top:14px}.vc-sec>span{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#7b8690;font-weight:700;margin-bottom:3px}
+.vc-sec p{font-size:16px}.vc-ex{font-style:italic}.gap{color:#2c5d80;letter-spacing:.05em}
+.vc-ops{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.vc-ops .opt{width:auto;margin:0;padding:9px 16px}
+.opt.right{border-color:#3f8a5a!important;background:#eef8ef!important;color:#1e6b35}.opt.wrong{border-color:#c0394b!important;background:#fdf0f1!important;color:#9b2333}
+.vc-txt{width:100%;min-height:80px;margin-top:6px;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:15px}
+.ok{color:#1e6b35}.bad{color:#9b2333}
+.vc-rev{padding:8px 0;border-bottom:1px solid #eef1f3}
+.gr-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.gr-chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-size:13px;color:var(--muted)}
+.gr-chip.on{background:#2c5d80;border-color:#2c5d80;color:#fff}.gr-score{margin-bottom:8px}
+.gr-card{padding:24px}.gr-e{font-size:20px;margin:10px 0 6px}
+.gr-fb{margin-top:16px;border-top:1px solid #eef1f3;padding-top:14px}.gr-fb p{margin:6px 0}
+.gr-topic{display:inline-block;background:#eef3fb;color:#2b4a86;border-radius:8px;padding:5px 10px;margin:6px 0}
+.gr-toefl{background:#f5f7f9;border-radius:10px;padding:10px 14px;margin-top:8px}.gr-toefl span{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#7b8690;font-weight:700}.gr-toefl ul{margin:4px 0 0 18px}.gr-toefl li{margin:3px 0}
 </style>
 </head>
 <body>
@@ -359,12 +374,16 @@ h1,h2,h3{font-family:'Roboto',system-ui,sans-serif;font-weight:500;letter-spacin
   <div class="tabs">
     <button class="tab on" data-pane="pane-skill">🎯 Atividades</button>
     <button class="tab" data-pane="pane-full">📝 Simulados</button>
+    <button class="tab" data-pane="pane-vocab">📚 Vocabulary</button>
+    <button class="tab" data-pane="pane-gram">🧩 Grammar</button>
     <button class="tab" data-pane="pane-data">📊 Meu desempenho</button>
     <button class="tab" data-pane="pane-fb">💬 Feedbacks e gravações <span class="badge" id="fb-badge" style="display:none"></span></button>
     <button class="tab" data-pane="pane-prof" id="tab-prof" style="display:none">👩‍🏫 Painel</button>
   </div>
   <div id="pane-skill" class="pane on"></div>
   <div id="pane-full" class="pane"></div>
+  <div id="pane-vocab" class="pane"></div>
+  <div id="pane-gram" class="pane"></div>
   <div id="pane-data" class="pane"></div>
   <div id="pane-fb" class="pane"></div>
   <div id="pane-prof" class="pane"></div>
@@ -415,6 +434,8 @@ h1,h2,h3{font-family:'Roboto',system-ui,sans-serif;font-weight:500;letter-spacin
 
 </div>
 
+<script src="estudo-vocab.js"></script>
+<script src="estudo-grammar.js"></script>
 <script>
 /* =====================================================================
    CONFIGURAÇÃO
@@ -2097,6 +2118,98 @@ async function abrirAvaliacao(id) {
   };
 }
 
+
+/* =====================================================================
+   VOCABULARY (2 por dia) e GRAMMAR (questões aleatórias)
+   ===================================================================== */
+const embaralhar = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const diaLocal = (off = 0) => Math.floor((Date.now() - 3 * 3600e3) / 864e5) - off;
+function vocabDoDia(off = 0) { const V = window.VOCAB || []; const n = Math.floor(V.length / 2); if (!n) return []; const k = ((diaLocal(off) % n) + n) % n; return [V[2 * k], V[2 * k + 1]]; }
+const camUrl = v => 'https://dictionary.cambridge.org/dictionary/english/' + encodeURIComponent((v.cam || v.p).toLowerCase().replace(/’/g, '').replace(/\s+/g, '-'));
+const chaveCtx = (i) => `toefl_vocab_${(sessao() || {}).email || 'x'}_${diaLocal()}_${i}`;
+
+function renderVocab() {
+  const el = $('pane-vocab'); const hoje = vocabDoDia();
+  if (!hoje.length) { el.innerHTML = '<div class="card">Vocabulário em preparação.</div>'; return; }
+  const data = new Date(Date.now() - 3 * 3600e3).toLocaleDateString('pt-BR', { timeZone: 'UTC', weekday: 'long', day: '2-digit', month: 'long' });
+  let h = `<div class="vc-top"><div><div class="sr-kick">Vocabulary of the day</div><h2 class="vc-h">2 palavras novas por dia · ${esc(data)}</h2><p class="note">Nível B1–B2, escolhidas para o TOEFL. Leia, responda à questão e crie o seu próprio contexto. Amanhã chegam outras duas.</p></div></div>`;
+  hoje.forEach((v, i) => {
+    const ops = embaralhar(v.q.o.map((t, k) => ({ t, ok: k === v.q.c })));
+    let salvo = ''; try { salvo = localStorage.getItem(chaveCtx(i)) || ''; } catch {}
+    h += `<div class="card vc-card" data-i="${i}">
+      <div class="vc-word">${esc(v.p)}</div>
+      <div class="vc-meta"><span class="rp-cefr">${esc(v.n)}</span> <span class="note">${esc(v.cl)}</span></div>
+      <div class="vc-sec"><span>Definition</span><p>${esc(v.def)}</p><a class="note" href="${camUrl(v)}" target="_blank" rel="noopener">Ver no Cambridge Dictionary ↗</a></div>
+      <div class="vc-sec"><span>Em português</span><p>${esc(v.pt)}</p></div>
+      <div class="vc-sec"><span>Example</span><p class="vc-ex">“${esc(v.ex)}”</p></div>
+      <div class="vc-sec"><span>Practice</span><p>${esc(v.q.e).replace('___', '<b class="gap">_____</b>')}</p>
+        <div class="vc-ops">${ops.map((o, k) => `<button class="opt vc-op" data-ok="${o.ok ? 1 : 0}">${esc(o.t)}</button>`).join('')}</div><div class="vc-r"></div></div>
+      <div class="vc-sec"><span>Sua vez</span><p>${esc(v.ctx)}</p>
+        <textarea class="vc-txt" placeholder="Write your own sentence with “${esc(v.p)}”...">${esc(salvo)}</textarea>
+        <div class="nav" style="justify-content:flex-start;margin-top:8px"><button class="btn sm vc-ok">${IA_ATIVA ? 'Verificar minha frase' : 'Salvar minha frase'}</button></div><div class="vc-fb"></div></div>
+    </div>`;
+  });
+  // revisão
+  let rev = '';
+  for (let d = 1; d <= 6; d++) vocabDoDia(d).forEach(v => rev += `<div class="vc-rev"><b>${esc(v.p)}</b> <span class="note">· ${esc(v.pt)}</span><div class="note">${esc(v.def)}</div></div>`);
+  h += `<details class="card"><summary style="cursor:pointer;font-weight:700">🔁 Revisar as palavras dos últimos dias</summary><div class="mt">${rev}</div></details>`;
+  el.innerHTML = h;
+  el.querySelectorAll('.vc-card').forEach(card => {
+    const i = +card.dataset.i, v = hoje[i];
+    card.querySelectorAll('.vc-op').forEach(b => b.onclick = () => {
+      if (card.dataset.resp) return; card.dataset.resp = 1;
+      card.querySelectorAll('.vc-op').forEach(x => { x.disabled = true; if (x.dataset.ok === '1') x.classList.add('right'); });
+      if (b.dataset.ok !== '1') b.classList.add('wrong');
+      card.querySelector('.vc-r').innerHTML = `<p class="${b.dataset.ok === '1' ? 'ok' : 'bad'}" style="margin-top:8px">${b.dataset.ok === '1' ? '✓ Correct!' : '✗ Not quite.'}</p><p class="note">${esc(v.q.r)}</p>`;
+    });
+    card.querySelector('.vc-ok').onclick = async () => {
+      const texto = card.querySelector('.vc-txt').value.trim(); const fb = card.querySelector('.vc-fb');
+      if (texto.split(/\s+/).length < 3) { fb.innerHTML = '<p class="note mt">Escreva pelo menos uma frase completa.</p>'; return; }
+      try { localStorage.setItem(chaveCtx(i), texto); } catch {}
+      if (!IA_ATIVA) { fb.innerHTML = '<p class="note mt">✓ Frase salva neste computador.</p>'; return; }
+      fb.innerHTML = '<p class="note mt">Verificando...</p>';
+      try {
+        const r = await api('vocab', { palavra: v.p, definicao: v.def, texto });
+        fb.innerHTML = `<div class="fbb ${r.ok ? '' : 'mine'}" style="margin-top:10px"><div class="fbb-h">${r.ok ? '✓ Uso correto!' : '✎ Quase lá'}</div><div class="fbb-t">${esc(r.comentario || '')}</div>${r.sugestao ? `<p class="mt"><b>Sugestão:</b> ${esc(r.sugestao)}</p>` : ''}</div>`;
+      } catch (e) { fb.innerHTML = `<p class="note mt">✓ Frase salva. (Verificação indisponível agora: ${esc(e.message)})</p>`; }
+    };
+  });
+}
+
+const GR = { filtro: 'todos', fila: [], feitas: 0, certas: 0 };
+function renderGrammar() {
+  const T = window.GRAMMAR_TOPICOS || {};
+  let h = `<div class="vc-top"><div><div class="sr-kick">Grammar practice</div><h2 class="vc-h">Gramática cobrada no TOEFL</h2><p class="note">Questões curtas e diretas, em ordem aleatória. Depois de cada uma você vê o tópico, a explicação em português e 2 exemplos de como aparece na prova.</p></div></div>
+    <div class="gr-chips"><button class="gr-chip ${GR.filtro === 'todos' ? 'on' : ''}" data-t="todos">Todos os tópicos</button>${Object.entries(T).map(([k, t]) => `<button class="gr-chip ${GR.filtro === k ? 'on' : ''}" data-t="${k}">${esc(t.nome)}</button>`).join('')}</div>
+    <div class="gr-score note" id="gr-score"></div><div id="gr-q"></div>`;
+  $('pane-gram').innerHTML = h;
+  $('pane-gram').querySelectorAll('.gr-chip').forEach(b => b.onclick = () => { GR.filtro = b.dataset.t; GR.fila = []; GR.feitas = 0; GR.certas = 0; renderGrammar(); });
+  proximaGrammar();
+}
+function proximaGrammar() {
+  const Q = (window.GRAMMAR_Q || []).filter(q => GR.filtro === 'todos' || q.t === GR.filtro);
+  if (!GR.fila.length) GR.fila = embaralhar(Q);
+  const q = GR.fila.pop(); const T = window.GRAMMAR_TOPICOS[q.t];
+  $('gr-score').textContent = GR.feitas ? `Nesta sessão: ${GR.certas} de ${GR.feitas} certas` : '';
+  const ops = embaralhar(q.o.map((t, k) => ({ t, ok: k === 0 })));
+  $('gr-q').innerHTML = `<div class="card gr-card"><div class="note">Question ${GR.feitas + 1} · choose the correct option</div>
+    <p class="gr-e">${esc(q.e).replace('___', '<b class="gap">_____</b>')}</p>
+    <div class="vc-ops">${ops.map(o => `<button class="opt gr-op" data-ok="${o.ok ? 1 : 0}">${esc(o.t)}</button>`).join('')}</div><div id="gr-fb"></div></div>`;
+  $('gr-q').querySelectorAll('.gr-op').forEach(b => b.onclick = () => {
+    if ($('gr-q').dataset.resp === '1') return; $('gr-q').dataset.resp = '1';
+    const ok = b.dataset.ok === '1'; GR.feitas++; if (ok) GR.certas++;
+    $('gr-q').querySelectorAll('.gr-op').forEach(x => { x.disabled = true; if (x.dataset.ok === '1') x.classList.add('right'); });
+    if (!ok) b.classList.add('wrong');
+    $('gr-fb').innerHTML = `<div class="gr-fb"><p class="${ok ? 'ok' : 'bad'}" style="font-weight:700">${ok ? '✓ Correct!' : '✗ Incorrect'} <span class="note" style="font-weight:400">· ${esc(q.r)}</span></p>
+      <div class="gr-topic">📌 Tópico: <b>${esc(T.nome)}</b></div>
+      <p>${esc(T.exp)}</p>
+      <div class="gr-toefl"><span>No TOEFL</span><ul>${T.toefl.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+      <div class="nav" style="justify-content:flex-start"><button class="btn" id="gr-next">Next question →</button></div></div>`;
+    $('gr-score').textContent = `Nesta sessão: ${GR.certas} de ${GR.feitas} certas`;
+    $('gr-next').onclick = () => { $('gr-q').dataset.resp = ''; proximaGrammar(); };
+  });
+}
+
 /* =====================================================================
    EVENTOS
    ===================================================================== */
@@ -2143,6 +2256,8 @@ document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
   document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id === t.dataset.pane));
   if (t.dataset.pane === 'pane-fb' && histRemoto) marcarFeedbacksVistos();
   if (t.dataset.pane === 'pane-prof') carregarPainel();
+  if (t.dataset.pane === 'pane-vocab') renderVocab();
+  if (t.dataset.pane === 'pane-gram' && !$('pane-gram').innerHTML) renderGrammar();
 });
 $('intro-voltar').onclick = () => cancelarSimulado(state.iSec === 0);
 $('btn-cancelar').onclick = () => cancelarSimulado(false);
