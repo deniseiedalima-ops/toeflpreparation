@@ -319,6 +319,11 @@ h1,h2,h3{font-family:'Roboto',system-ui,sans-serif;font-weight:500;letter-spacin
 .slot.big{background:#2c5d80;border-color:#2c5d80}.slot.big .m{color:#dbe6ee}
 .card{border-radius:12px}
 .timer.low{color:#c0394b}
+.rp-fb{max-width:620px;margin:16px auto 0;background:#fff;border:1px solid #dde3e8;border-radius:12px;padding:16px 18px;text-align:left}
+.rp-fb-h{font-weight:700;color:#2c5d80;margin-bottom:8px}
+.rp-line{margin-top:12px}.rp-line>span{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#7b8690;font-weight:700;margin-bottom:3px}
+.rp-line>div{font-size:17px;line-height:1.7}
+.w-ok{color:#1e6b35;background:#eef8ef;border-radius:4px;padding:0 3px}.w-miss{color:#9b2333;background:#fdf0f1;border-radius:4px;padding:0 3px;text-decoration:underline wavy #e3a1a9}
 </style>
 </head>
 <body>
@@ -977,6 +982,40 @@ async function tocar(src, texto, vozPadrao = 'nova') {
   return falarNavegador(texto);
 }
 
+
+/* ---------- Atividade de Listen and Repeat: transcrição na hora + comparação ---------- */
+const palavrasDe = t => String(t || '').toLowerCase().replace(/[’']/g, "'").replace(/[^a-z0-9' ]+/g, ' ').split(/\s+/).filter(Boolean);
+function compararFrase(certa, dita) {
+  const A = String(certa).split(/\s+/).filter(Boolean), a = A.map(w => palavrasDe(w).join('')), b = palavrasDe(dita);
+  const L = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
+  for (let i = a.length - 1; i >= 0; i--) for (let j = b.length - 1; j >= 0; j--) L[i][j] = a[i] === b[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  const ok = new Array(a.length).fill(false); let i = 0, j = 0, acertos = 0;
+  while (i < a.length && j < b.length) { if (a[i] === b[j]) { ok[i] = true; acertos++; i++; j++; } else if (L[i + 1][j] >= L[i][j + 1]) i++; else j++; }
+  return { html: A.map((w, k) => `<span class="${ok[k] ? 'w-ok' : 'w-miss'}">${esc(w)}</span>`).join(' '), acertos, total: a.length };
+}
+async function feedbackRepetir(blob, texto, tela) {
+  const st = $('stage'); if (!st) return;
+  let box = $('rp-fb'); if (!box) { box = document.createElement('div'); box.id = 'rp-fb'; box.className = 'rp-fb'; st.appendChild(box); }
+  const url = URL.createObjectURL(blob);
+  const tentar = `<button class="btn ghost sm" id="rp-again">↻ Tentar de novo</button>`;
+  box.innerHTML = `<div class="rp-fb-h">Sua resposta</div><audio controls src="${url}" style="width:100%"></audio><p class="note mt">Transcrevendo...</p>`;
+  let dita = '';
+  try { if (!IA_ATIVA) throw new Error('off'); dita = (await api('transcrever', { audio: await blobBase64(blob), mime: blob.type })).texto || ''; }
+  catch (e) { if (state.telas[state.iTela] !== tela) return; box.innerHTML = `<div class="rp-fb-h">Sua resposta</div><audio controls src="${url}" style="width:100%"></audio><p class="mt"><b>Frase:</b> ${esc(texto)}</p><p class="note">Transcrição indisponível agora. Ouça e compare com a frase.</p><div class="mt">${tentar}</div>`; ligarDeNovo(tela); return; }
+  if (state.telas[state.iTela] !== tela) return;
+  const c = compararFrase(texto, dita);
+  const pct = c.total ? Math.round(c.acertos / c.total * 100) : 0;
+  const msg = pct === 100 ? '🎉 Perfeito! Você repetiu a frase inteira.' : pct >= 75 ? '👍 Quase lá! Confira as palavras em vermelho.' : '🔁 Ouça de novo e tente outra vez, com atenção às palavras em vermelho.';
+  box.innerHTML = `<div class="rp-fb-h">Sua resposta</div><audio controls src="${url}" style="width:100%"></audio>
+    <div class="rp-line"><span>O que a frase dizia</span><div>${c.html}</div></div>
+    <div class="rp-line"><span>O que entendemos da sua fala</span><div>“${esc(dita || '—')}”</div></div>
+    <p class="mt"><b>${c.acertos} de ${c.total} palavras</b> · ${msg}</p>
+    <p class="note">A transcrição é automática: se ela errou algo que você falou certo, pode ser sinal de pronúncia pouco clara.</p>
+    <div class="mt">${tentar}</div>`;
+  ligarDeNovo(tela);
+}
+function ligarDeNovo(tela) { const b = $('rp-again'); if (b) b.onclick = () => { if (state.telas[state.iTela] === tela) renderTela(); }; }
+
 /* =====================================================================
    GRAVAÇÃO (Speaking)
    ===================================================================== */
@@ -1258,6 +1297,7 @@ function renderTela() {
       if ($('rt-mic')) $('rt-mic').classList.remove('on');
       if ($('ab-st')) $('ab-st').textContent = '✅ Resposta gravada.';
       btn.disabled = false;
+      if (!simul && rep && blob) feedbackRepetir(blob, item.texto, tela);
       if (state.modo === 'completo') setTimeout(() => { if (!state.cancelado && state.telas[state.iTela] === tela) avancar(false); }, 1200);
     };
     if (state.modo === 'completo') setTimeout(() => { const b = $('ab-play'); if (b && b.style.display !== 'none' && state.telas[state.iTela] === tela) b.click(); }, 900);
