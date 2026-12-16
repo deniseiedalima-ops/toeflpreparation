@@ -128,10 +128,10 @@ function paragrafos(texto) {
 async function enviar(body, sessao) {
   const { simulado, simId, modo, geral, duracaoMin, secoes = {} } = body;
   if (!simulado) throw new Error('Missing fields');
+  await garantirEsquema();
   const tipo = modo === 'completo' ? 'Completo' : (NOMES[Object.keys(secoes)[0]] || 'Completo');
   const num = v => (v == null || v === '' ? null : Number(v));
   const R = secoes.reading, L = secoes.listening, W = secoes.writing, S = secoes.speaking;
-  const temCorrecao = !!(W && (W.textos || []).length) || !!(S && (S.gravacoes || []).length);
   const obj = Object.values(secoes).filter(s => s.total);
   const ac = obj.reduce((a, s) => a + s.acertos, 0), tot = obj.reduce((a, s) => a + s.total, 0);
   const pt = {}; Object.values(secoes).forEach(s => Object.entries(s.porTipo || {}).forEach(([k, v]) => { pt[k] = pt[k] || { a: 0, t: 0 }; pt[k].a += v.a; pt[k].t += v.t; }));
@@ -139,6 +139,11 @@ async function enviar(body, sessao) {
   const mod2 = s => (s && s.caminho && s.caminho !== 'base') ? { select: { name: s.caminho === 'dificil' ? 'Difícil' : 'Fácil' } } : { select: null };
   const palavras = n => { const t = W && (W.textos || []).find(x => x.nome === n); return t ? t.palavras : null; };
   const links = S ? (S.gravacoes || []).map(g => g.url).filter(Boolean) : [];
+  const qtdGrav = S ? (body.qtdGravacoes ?? (S.gravacoes || []).length) : 0;
+  const simulado_ = modo === 'completo';
+  const temWriting = !!(W && (W.textos || []).length);
+  const correcaoInicial = (simulado_ && qtdGrav) || temWriting ? 'Aguardando correção' : (qtdGrav ? 'Prática (sem nota)' : 'Só objetivas');
+  const build = W && W.porTipo && W.porTipo['Build a Sentence'];
 
   const children = [];
   for (const [k, s] of Object.entries(secoes)) {
@@ -147,8 +152,8 @@ async function enviar(body, sessao) {
     Object.entries(s.porTipo || {}).forEach(([n, v]) => children.push(bloco('bulleted_list_item', `${n}: ${v.a}/${v.t}`)));
     if ((s.erros || []).length) { children.push(bloco('heading_3', 'Erros')); s.erros.slice(0, 30).forEach(e => children.push(bloco('bulleted_list_item', e))); }
     (s.textos || []).forEach(t => { children.push(bloco('heading_3', `${t.nome} (${t.palavras} palavras)`)); children.push(bloco('quote', 'Prompt: ' + t.prompt)); children.push(...paragrafos(t.texto)); });
-    if ((s.gravacoes || []).length) { children.push(bloco('heading_3', 'Gravações')); s.gravacoes.forEach(g => children.push(bloco('bulleted_list_item', `${g.nome} — "${g.prompt}" → ${g.url || 'sem link (aluno envia pelo WhatsApp)'}`))); }
   }
+  if (qtdGrav) children.push(bloco('heading_2', simulado_ ? '🎙️ Gravações do Speaking (para avaliação)' : '🎙️ Gravações do Speaking (prática)'));
 
   const criada = await notion('/pages', 'POST', {
     parent: { database_id: idNotion('TOEFL_RESULTADOS_DB') },
@@ -172,13 +177,37 @@ async function enviar(body, sessao) {
       'Palavras e-mail': { number: palavras('Write an Email') },
       'Palavras discussão': { number: palavras('Write for an Academic Discussion') },
       'Gravações': { url: links[0] || null },
+      'Gravações (qtd)': { number: qtdGrav || null },
+      'Modo': { select: { name: simulado_ ? 'Simulado' : 'Atividade' } },
+      'Build a Sentence': { number: build ? build.a : null },
       'Duração (min)': { number: num(duracaoMin) },
-      'Correção': { select: { name: temCorrecao ? 'Aguardando correção' : 'Só objetivas' } },
+      'Correção': { select: { name: correcaoInicial } },
       'Detalhes': { rich_text: rich(JSON.stringify(pt)) },
     },
     children: children.slice(0, 100),
   });
   return { ok: true, pageId: criada.id };
+}
+
+/* ---------- garante as colunas novas na base de resultados (roda uma vez por instância) ---------- */
+let esquemaOk = null;
+function garantirEsquema() {
+  if (!esquemaOk) esquemaOk = (async () => {
+    const dbId = idNotion('TOEFL_RESULTADOS_DB');
+    const db = await notion(`/databases/${dbId}`);
+    const tem = n => !!(db.properties && db.properties[n]);
+    const novas = {};
+    const numero = { number: { format: 'number' } };
+    if (!tem('Modo')) novas['Modo'] = { select: { options: [{ name: 'Simulado', color: 'orange' }, { name: 'Atividade', color: 'blue' }] } };
+    ['Gravações (qtd)', 'Build a Sentence', 'E-mail (0–5)', 'Discussão (0–5)', 'L&R média (0–5)', 'Interview média (0–5)'].forEach(n => { if (!tem(n)) novas[n] = numero; });
+    if (Object.keys(novas).length) await notion(`/databases/${dbId}`, 'PATCH', { properties: novas });
+    const formulas = {};
+    if (!tem('CEFR')) formulas['CEFR'] = { formula: { expression: 'if(empty(prop("Nota final")), "", if(prop("Nota final") >= 6, "C2", if(prop("Nota final") >= 5, "C1", if(prop("Nota final") >= 4, "B2", if(prop("Nota final") >= 3, "B1", if(prop("Nota final") >= 2, "A2", "A1"))))))' } };
+    if (!tem('Total 0–120 (comparável)')) formulas['Total 0–120 (comparável)'] = { formula: { expression: 'if(prop("Tipo") != "Completo" or empty(prop("Writing")) or empty(prop("Speaking")), toNumber(""), if(prop("Nota final") >= 6, 117, if(prop("Nota final") >= 5.5, 110, if(prop("Nota final") >= 5, 101, if(prop("Nota final") >= 4.5, 90, if(prop("Nota final") >= 4, 79, if(prop("Nota final") >= 3.5, 65, if(prop("Nota final") >= 3, 51, if(prop("Nota final") >= 2.5, 39, if(prop("Nota final") >= 2, 29, if(prop("Nota final") >= 1.5, 18, 6)))))))))))' } };
+    for (const [n, def] of Object.entries(formulas)) { try { await notion(`/databases/${dbId}`, 'PATCH', { properties: { [n]: def } }); } catch {} }
+    return true;
+  })().catch(e => { esquemaOk = null; throw e; });
+  return esquemaOk;
 }
 
 /* ---------- histórico do aluno ---------- */
@@ -195,6 +224,8 @@ async function historico(sessao) {
       quando: d ? Date.parse(d) : 0, data: d ? new Date(d).toLocaleDateString('pt-BR', { timeZone: 'America/Fortaleza' }) : '',
       simulado: plain(pr['Simulado']), simId: plain(pr['ID simulado']),
       modo: pr['Tipo'] && pr['Tipo'].select && pr['Tipo'].select.name === 'Completo' ? 'completo' : 'habilidade',
+      gravacoes: n('Gravações (qtd)') || 0,
+      cefr: pr['CEFR'] && pr['CEFR'].formula ? pr['CEFR'].formula.string || '' : '',
       reading: n('Reading'), listening: n('Listening'), writing: n('Writing'), speaking: n('Speaking'),
       geralParcial: n('Geral estimado'), porTipo,
       correcao: pr['Correção'] && pr['Correção'].select ? pr['Correção'].select.name : '',
@@ -208,38 +239,67 @@ async function historico(sessao) {
   });
 }
 
-/* ---------- detalhe de um resultado: textos e gravações do próprio aluno ---------- */
-async function detalhe(body, sessao) {
-  const id = String(body.id || '').replace(/-/g, '');
-  if (!/^[0-9a-f]{32}$/i.test(id)) throw new Error('Resultado inválido');
+/* ---------- leitura dos blocos de um resultado ---------- */
+async function todosBlocos(id) {
+  const out = []; let cursor;
+  for (let i = 0; i < 6; i++) {
+    const q = await notion(`/blocks/${id}/children?page_size=100${cursor ? '&start_cursor=' + cursor : ''}`);
+    out.push(...(q.results || []));
+    if (!q.has_more) break; cursor = q.next_cursor;
+  }
+  return out;
+}
+const txtBloco = b => ((b[b.type] && b[b.type].rich_text) || []).map(t => t.plain_text).join('');
+// Gravações salvas como: heading_3 "🎙️ 3 · Listen and Repeat" → paragraph "Prompt: ..." → audio/file → quote "Transcrição: ..." → paragraph "Pronúncia ..."
+function lerGravacoes(blocos) {
+  const grav = []; let g = null;
+  for (const b of blocos) {
+    if (b.type === 'heading_3' && /^🎙️\s*\d+/.test(txtBloco(b))) {
+      const t = txtBloco(b); const m = t.match(/^🎙️\s*(\d+)\s*·\s*(.+)$/);
+      g = { n: m ? +m[1] : grav.length + 1, tipo: m && /Interview/i.test(m[2]) ? 'entrevista' : 'repetir', titulo: m ? m[2] : t, prompt: '', url: null, transcricao: '', pronuncia: '' };
+      grav.push(g); continue;
+    }
+    if (!g) continue;
+    if (b.type === 'heading_2' || b.type === 'heading_3') { g = null; continue; }
+    if (b.type === 'paragraph' && /^Prompt:/.test(txtBloco(b))) g.prompt = txtBloco(b).replace(/^Prompt:\s*/, '');
+    else if (b.type === 'paragraph' && /^Pronúncia/.test(txtBloco(b))) g.pronuncia = txtBloco(b);
+    else if (b.type === 'quote') g.transcricao = txtBloco(b).replace(/^Transcrição:\s*/, '');
+    else if (b.type === 'audio' || b.type === 'file') { const f = b[b.type]; g.url = f && (f.file ? f.file.url : f.external ? f.external.url : null); }
+  }
+  return grav.sort((x, y) => x.n - y.n);
+}
+async function donoDe(id, sessao) {
   const pg = await notion(`/pages/${id}`);
   const dono = pg.properties && pg.properties['E-mail'] && pg.properties['E-mail'].email;
-  if (!dono || dono.toLowerCase() !== sessao.email) throw new Error('Este resultado não é seu');
-  const blocos = (await notion(`/blocks/${id}/children?page_size=100`)).results || [];
-  const txt = b => ((b[b.type] && b[b.type].rich_text) || []).map(t => t.plain_text).join('');
-  const textos = []; const gravacoes = []; let atual = null; let emGrav = false;
+  if (!sessao.professora && (!dono || dono.toLowerCase() !== sessao.email)) throw new Error('Este resultado não é seu');
+  return pg;
+}
+const idLimpo = v => { const id = String(v || '').replace(/-/g, ''); if (!/^[0-9a-f]{32}$/i.test(id)) throw new Error('Resultado inválido'); return id; };
+
+/* ---------- detalhe de um resultado: textos e gravações do próprio aluno ---------- */
+async function detalhe(body, sessao) {
+  const id = idLimpo(body.id);
+  await donoDe(id, sessao);
+  const blocos = await todosBlocos(id);
+  const textos = []; let atual = null;
   for (const b of blocos) {
-    if (b.type === 'heading_2') { atual = null; emGrav = false; continue; }
+    if (b.type === 'heading_2') { atual = null; continue; }
     if (b.type === 'heading_3') {
-      const t = txt(b);
-      emGrav = t === 'Gravações';
-      atual = /Write an Email|Academic Discussion/.test(t) ? { titulo: t, prompt: '', texto: '' } : null;
+      const t = txtBloco(b);
+      atual = /^(Write an Email|Write for an Academic Discussion)/.test(t) ? { titulo: t, prompt: '', texto: '' } : null;
       if (atual) textos.push(atual);
       continue;
     }
-    if (atual && b.type === 'quote') atual.prompt = txt(b).replace(/^Prompt:\s*/, '');
-    else if (atual && b.type === 'paragraph') atual.texto += (atual.texto ? '\n' : '') + txt(b);
-    else if (emGrav && b.type === 'bulleted_list_item') {
-      const t = txt(b); const m = t.match(/https?:\/\/\S+/);
-      gravacoes.push({ descricao: t.replace(/\s*→.*$/, ''), url: m ? m[0] : null });
-    }
+    if (atual && b.type === 'quote') atual.prompt = txtBloco(b).replace(/^Prompt:\s*/, '');
+    else if (atual && b.type === 'paragraph') atual.texto += (atual.texto ? '\n' : '') + txtBloco(b);
   }
-  return { textos, gravacoes };
+  return { textos, gravacoes: lerGravacoes(blocos).map(g => ({ titulo: g.titulo, tipo: g.tipo, prompt: g.prompt, url: g.url, transcricao: g.transcricao })) };
 }
 
 /* ---------- Painel da professora ---------- */
 const linkNotion = id => 'https://www.notion.so/' + String(id).replace(/-/g, '');
 async function painel() {
+  try { await garantirEsquema(); } catch {}
   const [al, rs] = await Promise.all([
     notion(`/databases/${idNotion('TOEFL_ALUNOS_DB')}/query`, 'POST', { page_size: 100, sorts: [{ property: 'Último acesso', direction: 'descending' }] }),
     notion(`/databases/${idNotion('TOEFL_RESULTADOS_DB')}/query`, 'POST', { page_size: 40, sorts: [{ property: 'Data', direction: 'descending' }] }),
@@ -457,44 +517,61 @@ async function avaliarPronuncia(body) {
 const bandaPronuncia = p => p >= 92 ? 6 : p >= 86 ? 5.5 : p >= 80 ? 5 : p >= 74 ? 4.5 : p >= 67 ? 4 : p >= 60 ? 3.5 : p >= 52 ? 3 : p >= 44 ? 2.5 : p >= 36 ? 2 : p >= 25 ? 1.5 : 1;
 const ERRO_PT = { Mispronunciation: 'pronúncia', Omission: 'pulou', Insertion: 'a mais', UnexpectedBreak: 'pausa inesperada', MissingBreak: 'faltou pausa', Monotone: 'monótona' };
 
-// Precisão do Listen and Repeat: maior sequência comum de palavras (LCS) / tamanho da frase.
-const palavras = t => String(t || '').toLowerCase().replace(/[^a-z0-9' ]+/g, ' ').split(/\s+/).filter(Boolean);
-function precisao(original, ouvido) {
-  const a = palavras(original), b = palavras(ouvido);
-  if (!a.length) return 0;
-  const dp = Array.from({ length: a.length + 1 }, () => Array(b.length + 1).fill(0));
-  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
-    dp[i][j] = a[i - 1] === b[j - 1] ? dp[i - 1][j - 1] + 1 : Math.max(dp[i - 1][j], dp[i][j - 1]);
-  const extra = Math.max(0, b.length - a.length);
-  return Math.max(0, (dp[a.length][b.length] - extra * 0.5) / a.length);
-}
+/* =====================================================================
+   PONTUAÇÃO NO PADRÃO TOEFL iBT 2026
+   - Writing e Speaking: cada tarefa recebe 0–5 (guias oficiais da ETS); Build a Sentence = certo/errado.
+   - Cada seção vira uma banda de 1 a 6 (passos de 0,5). O total é a média das 4 seções, arredondada a 0,5.
+   - A conversão nota → banda é uma aproximação da EWD (a ETS não publica a tabela).
+   ===================================================================== */
 const meia = v => Math.min(6, Math.max(1, Math.round(v * 2) / 2));
-const bandaRepeticao = p => p >= 0.97 ? 6 : p >= 0.9 ? 5.5 : p >= 0.82 ? 5 : p >= 0.74 ? 4.5 : p >= 0.65 ? 4 : p >= 0.55 ? 3.5 : p >= 0.45 ? 3 : p >= 0.35 ? 2.5 : p >= 0.25 ? 2 : p >= 0.12 ? 1.5 : 1;
+const bandaDePct = p => meia(1 + 5 * Math.max(0, Math.min(1, p)));
+function bandaWriting(build, email, discussao) {
+  const partes = [];
+  if (build && build.t) partes.push([build.a / build.t, 0.3]);
+  if (email != null) partes.push([email / 5, 0.35]);
+  if (discussao != null) partes.push([discussao / 5, 0.35]);
+  if (!partes.length) return null;
+  const peso = partes.reduce((s, x) => s + x[1], 0);
+  return bandaDePct(partes.reduce((s, x) => s + x[0] * x[1], 0) / peso);
+}
+function bandaSpeaking(lr, ent) {
+  const m = v => v.length ? v.reduce((a, b) => a + b, 0) / v.length : null;
+  const a = m(lr), b = m(ent);
+  if (a == null && b == null) return { banda: null, lr: a, ent: b };
+  const pct = a != null && b != null ? (a / 5) * 0.4 + (b / 5) * 0.6 : ((a ?? b) / 5);
+  return { banda: bandaDePct(pct), lr: a, ent: b };
+}
 
-const RUBRICA = `Você é uma avaliadora experiente do TOEFL iBT no formato de 2026 (escala de 1 a 6, em passos de 0,5).
-Critérios oficiais resumidos:
-- Write an Email: cumpre todas as tarefas pedidas; registro adequado (formal/cordial); organização clara; variedade de estruturas; poucos erros. 6 = muito eficaz e quase sem erros; 5 = eficaz com pequenos lapsos; 4 = adequado, algumas falhas de linguagem ou uma tarefa pouco desenvolvida; 3 = parcialmente eficaz, erros frequentes ou tarefas faltando; 2 = limitado; 1 = mínimo ou fora do tema.
-- Write for an Academic Discussion: contribuição relevante e bem elaborada, com opinião clara, explicações e exemplos; uso fluente e preciso da língua. Textos com menos de 60 palavras raramente passam de 3.
-- Take an Interview (avaliado pela TRANSCRIÇÃO da fala): resposta relevante à pergunta, desenvolvimento (motivo + exemplo), coerência, gramática e vocabulário. Não penalize pontuação nem maiúsculas (é transcrição automática). Resposta vazia ou muito curta = 1 a 2.
-Escreva todos os comentários em português do Brasil, em tom acolhedor e direto, como uma professora para um aluno brasileiro. Corrija só erros reais de inglês.`;
+const RUBRICA = `Você é uma avaliadora certificada do TOEFL iBT (formato de janeiro de 2026). Avalie cada texto com uma nota INTEIRA de 0 a 5, seguindo os guias oficiais da ETS:
+WRITE AN EMAIL
+5 = totalmente bem-sucedido: claro e eficaz, conteúdo bem desenvolvido, cordialidade e registro adequados do começo ao fim, vocabulário preciso e idiomático, sintaxe variada, quase sem erros além de deslizes típicos de texto cronometrado.
+4 = em geral bem-sucedido e fácil de acompanhar: desenvolvimento adequado, convenções sociais em geral adequadas, bom vocabulário e sintaxe, poucos erros.
+3 = cumpre a tarefa em geral, mas a linguagem às vezes atrapalha o sentido: desenvolvimento parcial, erros perceptíveis de gramática, forma das palavras ou linguagem idiomática/social.
+2 = em grande parte malsucedido: tenta a tarefa, desenvolvimento limitado ou irrelevante, linguagem estreita, erros que se acumulam.
+1 = malsucedido: mensagem difícil de seguir, frases curtas e desconexas, erros graves e frequentes.
+0 = em branco, fora do tema, não está em inglês, copiado do enunciado ou teclas aleatórias.
+Verifique se o e-mail cumpre CADA um dos pontos pedidos; ponto ignorado limita a nota a 3.
+WRITE FOR AN ACADEMIC DISCUSSION
+5 = contribuição relevante e clara, explicações ou exemplos bem elaborados, vocabulário preciso e idiomático, estruturas variadas, quase sem erros.
+4 = contribuição relevante e fácil de entender, elaboração adequada, estruturas variadas, poucos erros.
+3 = em geral relevante e compreensível; detalhes ou exemplos faltando ou pouco claros, pouca variedade estrutural, erros perceptíveis.
+2 = tenta contribuir mas é pouco desenvolvido ou só parcialmente relevante; estruturas limitadas, erros que obscurecem ideias.
+1 = ideias difíceis de seguir, só palavras e frases soltas, repertório muito limitado, erros graves, linguagem copiada.
+0 = em branco, fora do tema, não está em inglês, copiado ou aleatório.
+Textos com menos de 60 palavras raramente passam de 3.
+Escreva os comentários em português do Brasil, em tom acolhedor e direto, como uma professora falando com um aluno brasileiro. Corrija só erros reais de inglês.`;
 
-async function avaliarIA(textos, entrevista) {
-  const pedido = {
-    textos: textos.map(t => ({ tipo: t.nome, enunciado: t.prompt, resposta: t.texto })),
-    entrevista: entrevista.map(e => ({ pergunta: e.pergunta, transcricao: e.resposta })),
-  };
+async function avaliarWritingIA(textos) {
   const formato = `Responda SOMENTE com JSON neste formato:
-{"textos":[{"tipo":"(igual ao recebido)","banda":4.5,"comentario":"2 a 3 frases","correcoes":[{"original":"trecho errado","correto":"forma correta","explicacao":"curta"}]}],
- "entrevista":[{"banda":4,"comentario":"1 a 2 frases"}],
- "dica_writing":"1 frase com a principal coisa a melhorar no Writing (ou vazio)",
- "dica_speaking":"1 frase com a principal coisa a melhorar na entrevista (ou vazio)"}
-Máximo de 5 correções por texto. Mantenha a mesma ordem dos itens recebidos.`;
+{"textos":[{"tipo":"(igual ao recebido)","nota":4,"comentario":"2 a 3 frases explicando a nota","correcoes":[{"original":"trecho errado","correto":"forma correta","explicacao":"curta"}]}],
+ "dica_writing":"1 frase com a principal coisa a melhorar"}
+Máximo de 5 correções por texto. Mantenha a ordem dos itens recebidos.`;
   const r = await fetch('https://api.openai.com/v1/chat/completions', {
     method: 'POST',
     headers: { Authorization: `Bearer ${env('OPENAI_API_KEY')}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
       model: env('OPENAI_MODEL') || 'gpt-4o-mini', temperature: 0.2, response_format: { type: 'json_object' },
-      messages: [{ role: 'system', content: RUBRICA + '\n\n' + formato }, { role: 'user', content: JSON.stringify(pedido) }],
+      messages: [{ role: 'system', content: RUBRICA + '\n\n' + formato }, { role: 'user', content: JSON.stringify({ textos: textos.map(t => ({ tipo: t.nome, enunciado: t.prompt, resposta: t.texto })) }) }],
     }),
   });
   const j = await r.json().catch(() => ({}));
@@ -502,65 +579,126 @@ Máximo de 5 correções por texto. Mantenha a mesma ordem dos itens recebidos.`
   return JSON.parse(j.choices[0].message.content);
 }
 
+/* ---------- Writing: correção automática (0–5 por tarefa) ---------- */
 async function corrigir(body, sessao) {
   if (!env('OPENAI_API_KEY')) throw new Error('Correção automática desligada (falta OPENAI_API_KEY)');
-  const id = String(body.pageId || '').replace(/-/g, '');
-  if (!/^[0-9a-f]{32}$/i.test(id)) throw new Error('Resultado inválido');
-  const pg = await notion(`/pages/${id}`);
-  const dono = pg.properties && pg.properties['E-mail'] && pg.properties['E-mail'].email;
-  if (!dono || dono.toLowerCase() !== sessao.email) throw new Error('Este resultado não é seu');
+  const id = idLimpo(body.pageId);
+  await donoDe(id, sessao);
+  const textos = (body.textos || []).slice(0, 4).map(t => ({ nome: cut(t.nome, 80), prompt: cut(t.prompt, 1500), texto: cut(t.texto, 6000), palavras: (String(t.texto || '').match(/\S+/g) || []).length }));
+  const build = body.build && body.build.t ? { a: +body.build.a || 0, t: +body.build.t } : null;
+  if (!textos.length && !build) return { writing: null, textos: [] };
+  const vazios = textos.filter(t => t.palavras < 3);
+  const paraIA = textos.filter(t => t.palavras >= 3);
+  const ia = paraIA.length ? await avaliarWritingIA(paraIA) : { textos: [] };
+  const tIA = textos.map(t => {
+    if (vazios.includes(t)) return { ...t, nota: 0, comentario: 'Resposta em branco ou curta demais para ser avaliada.', correcoes: [] };
+    const r = (ia.textos || [])[paraIA.indexOf(t)] || {};
+    return { ...t, nota: Math.max(0, Math.min(5, Math.round(+r.nota || 0))), comentario: r.comentario || '', correcoes: (r.correcoes || []).slice(0, 5) };
+  });
+  const email = tIA.find(t => /Email/i.test(t.nome)), disc = tIA.find(t => /Discussion/i.test(t.nome));
+  const writing = bandaWriting(build, email ? email.nota : null, disc ? disc.nota : null);
 
-  const textos = (body.textos || []).slice(0, 4).map(t => ({ nome: cut(t.nome, 80), prompt: cut(t.prompt, 1500), texto: cut(t.texto, 6000) }));
-  const limpaPron = p => p && typeof p.pronuncia === 'number' ? { pronuncia: +p.pronuncia, precisao: p.precisao, fluencia: p.fluencia, completude: p.completude, entonacao: p.entonacao, palavras: (p.palavras || []).slice(0, 120).map(w => ({ palavra: cut(w.palavra, 40), nota: w.nota, erro: cut(w.erro, 30) })) } : null;
-  const repetir = (body.repetir || []).slice(0, 12).map(x => ({ frase: cut(x.frase, 300), ouvido: cut(x.ouvido, 400), pron: limpaPron(x.pron) }));
-  const entrevista = (body.entrevista || []).slice(0, 6).map(x => ({ pergunta: cut(x.pergunta, 400), resposta: cut(x.resposta, 3000), pron: limpaPron(x.pron) }));
-  repetir.forEach(x => { x.precisao = precisao(x.frase, x.ouvido); });
-
-  const ia = (textos.length || entrevista.length) ? await avaliarIA(textos, entrevista) : { textos: [], entrevista: [] };
-  const tIA = (ia.textos || []).map((t, i) => ({ ...textos[i], banda: meia(+t.banda || 1), comentario: t.comentario || '', correcoes: (t.correcoes || []).slice(0, 5) }));
-  const eIA = (ia.entrevista || []).map((e, i) => ({ ...entrevista[i], banda: meia(+e.banda || 1), comentario: e.comentario || '' }));
-  // Pronúncia (Azure): médias e palavras para treinar
-  const todasPron = [...repetir, ...entrevista].map(x => x.pron).filter(Boolean);
-  const mediaPron = k => { const v = todasPron.map(p => p[k]).filter(x => typeof x === 'number'); return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : null; };
-  const pronuncia = todasPron.length ? { pronuncia: mediaPron('pronuncia'), precisao: mediaPron('precisao'), fluencia: mediaPron('fluencia'), entonacao: mediaPron('entonacao') } : null;
-  const treinar = {};
-  todasPron.forEach(p => p.palavras.forEach(w => { if (w.erro === 'Mispronunciation' || (typeof w.nota === 'number' && w.nota < 60 && w.erro !== 'Omission')) { const k = String(w.palavra).toLowerCase().replace(/[^a-z']/g, ''); if (k) treinar[k] = Math.min(treinar[k] ?? 100, w.nota ?? 0); } }));
-  const palavrasTreinar = Object.entries(treinar).sort((a, b) => a[1] - b[1]).slice(0, 12).map(([palavra, nota]) => ({ palavra, nota }));
-
-  const writing = tIA.length ? meia(tIA.reduce((s, t) => s + t.banda, 0) / tIA.length) : null;
-  const precMedia = repetir.length ? repetir.reduce((s, x) => s + x.precisao, 0) / repetir.length : null;
-  const pronRep = repetir.map(x => x.pron && x.pron.pronuncia).filter(v => typeof v === 'number');
-  const pronEnt = entrevista.map(x => x.pron && x.pron.pronuncia).filter(v => typeof v === 'number');
-  const media = v => v.reduce((a, b) => a + b, 0) / v.length;
-  let bRep = precMedia != null ? bandaRepeticao(precMedia) : null;
-  if (bRep != null && pronRep.length) bRep = (bRep + bandaPronuncia(media(pronRep))) / 2;
-  let bEnt = eIA.length ? eIA.reduce((s, e) => s + e.banda, 0) / eIA.length : null;
-  if (bEnt != null && pronEnt.length) bEnt = bEnt * 0.7 + bandaPronuncia(media(pronEnt)) * 0.3;
-  const speaking = bRep != null && bEnt != null ? meia(bRep * 0.4 + bEnt * 0.6) : (bRep ?? (bEnt != null ? meia(bEnt) : null));
-
-  const fbW = tIA.length ? ['🤖 Correção automática', ...tIA.map(t => `${t.nome} (${String(t.banda).replace('.', ',')}): ${t.comentario}` + (t.correcoes.length ? '\n' + t.correcoes.map(c => `• "${c.original}" → "${c.correto}" (${c.explicacao})`).join('\n') : '')), ia.dica_writing ? '👉 ' + ia.dica_writing : ''].filter(Boolean).join('\n\n') : '';
-  const fbS = (repetir.length || eIA.length) ? ['🤖 Correção automática',
-    repetir.length ? `Listen and Repeat: ${Math.round(precMedia * 100)}% de precisão nas frases.` : '',
-    ...eIA.map((e, i) => `Pergunta ${i + 1} (${String(e.banda).replace('.', ',')}): ${e.comentario}`),
-    pronuncia ? `Pronúncia ${pronuncia.pronuncia}/100 · precisão ${pronuncia.precisao ?? '—'} · fluência ${pronuncia.fluencia ?? '—'} · entonação ${pronuncia.entonacao ?? '—'}` : '',
-    palavrasTreinar.length ? 'Palavras para treinar: ' + palavrasTreinar.map(w => w.palavra).join(', ') : '',
-    ia.dica_speaking ? '👉 ' + ia.dica_speaking : '',
-    pronuncia ? '' : 'A IA avalia pela transcrição: pronúncia e entonação são avaliadas pela Denise quando ela revisar.'].filter(Boolean).join('\n\n') : '';
-
-  const props = { 'Correção': { select: { name: 'Corrigido pela IA' } } };
-  if (writing != null) { props['Writing'] = { number: writing }; props['Feedback Writing'] = { rich_text: rich(fbW) }; }
-  if (speaking != null) { props['Speaking'] = { number: speaking }; props['Feedback Speaking'] = { rich_text: rich(fbS) }; }
+  const fbW = ['🤖 Correção automática (guia oficial 0–5)',
+    build ? `Build a Sentence: ${build.a}/${build.t} corretas.` : '',
+    ...tIA.map(t => `${t.nome}: ${t.nota}/5. ${t.comentario}` + (t.correcoes.length ? '\n' + t.correcoes.map(c => `• "${c.original}" → "${c.correto}" (${c.explicacao})`).join('\n') : '')),
+    ia.dica_writing ? '👉 ' + ia.dica_writing : ''].filter(Boolean).join('\n\n');
+  const props = {
+    'Writing': { number: writing },
+    'Feedback Writing': { rich_text: rich(fbW) },
+    'E-mail (0–5)': { number: email ? email.nota : null },
+    'Discussão (0–5)': { number: disc ? disc.nota : null },
+    'Correção': { select: { name: body.speakingPendente ? 'Aguardando correção' : 'Corrigido pela IA' } },
+  };
   await notion(`/pages/${id}`, 'PATCH', { properties: props });
-
-  const blocos = [bloco('heading_2', '🤖 Correção automática (IA)')];
-  tIA.forEach(t => { blocos.push(bloco('heading_3', `${t.nome} · banda ${t.banda}`)); blocos.push(bloco('paragraph', t.comentario)); t.correcoes.forEach(c => blocos.push(bloco('bulleted_list_item', `"${c.original}" → "${c.correto}" — ${c.explicacao}`))); });
-  const errosTxt = p => p ? p.palavras.filter(w => w.erro !== 'None').slice(0, 8).map(w => `${w.palavra} (${ERRO_PT[w.erro] || w.erro})`).join(', ') : '';
-  if (pronuncia) { blocos.push(bloco('heading_3', `🗣️ Pronúncia ${pronuncia.pronuncia}/100`)); blocos.push(bloco('paragraph', `Precisão ${pronuncia.precisao ?? '—'} · Fluência ${pronuncia.fluencia ?? '—'} · Entonação ${pronuncia.entonacao ?? '—'}` + (palavrasTreinar.length ? `\nPalavras para treinar: ${palavrasTreinar.map(w => w.palavra).join(', ')}` : ''))); }
-  if (repetir.length) { blocos.push(bloco('heading_3', `Listen and Repeat · ${Math.round(precMedia * 100)}% de precisão`)); repetir.forEach(x => blocos.push(bloco('bulleted_list_item', `${Math.round(x.precisao * 100)}%${x.pron ? ` · pronúncia ${x.pron.pronuncia}` : ''} · Frase: "${x.frase}" · Ouvido: "${x.ouvido || '(nada)'}"${errosTxt(x.pron) ? ' · ⚠️ ' + errosTxt(x.pron) : ''}`))); }
-  if (eIA.length) { blocos.push(bloco('heading_3', 'Take an Interview · transcrições')); eIA.forEach((e, i) => { blocos.push(bloco('bulleted_list_item', `P${i + 1} (${e.banda}): ${e.pergunta}`)); blocos.push(bloco('quote', e.resposta || '(sem fala)')); blocos.push(bloco('paragraph', e.comentario)); }); }
+  const blocos = [bloco('heading_2', '🤖 Correção automática do Writing')];
+  if (build) blocos.push(bloco('paragraph', `Build a Sentence: ${build.a}/${build.t}`));
+  tIA.forEach(t => { blocos.push(bloco('heading_3', `${t.nome} · ${t.nota}/5`)); blocos.push(bloco('paragraph', t.comentario || '—')); t.correcoes.forEach(c => blocos.push(bloco('bulleted_list_item', `"${c.original}" → "${c.correto}" — ${c.explicacao}`))); });
+  blocos.push(bloco('paragraph', `Banda de Writing: ${writing ?? '—'}`));
   try { await notion(`/blocks/${id}/children`, 'PATCH', { children: blocos.slice(0, 100) }); } catch {}
+  return { writing, build, textos: tIA, dicaWriting: ia.dica_writing || '' };
+}
 
-  return { writing, speaking, textos: tIA, repetir, entrevista: eIA, precisaoRepeticao: precMedia, pronuncia, palavrasTreinar, dicaWriting: ia.dica_writing || '', dicaSpeaking: ia.dica_speaking || '' };
+/* ---------- Speaking: salva cada gravação no Notion (áudio + transcrição) ---------- */
+async function enviarArquivoNotion(buf, nome, mime) {
+  const up = await notion('/file_uploads', 'POST', { mode: 'single_part', filename: nome, content_type: mime });
+  const fd = new FormData();
+  fd.append('file', new Blob([buf], { type: mime }), nome);
+  const r = await fetch(`${NOTION_API}/file_uploads/${up.id}/send`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${env('NOTION_TOKEN') || env('REACT_APP_NOTION_TOKEN')}`, 'Notion-Version': '2022-06-28' },
+    body: fd,
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error('Upload do áudio: ' + (j.message || r.status));
+  return up.id;
+}
+async function salvarGravacao(body, sessao) {
+  const id = idLimpo(body.pageId);
+  await donoDe(id, sessao);
+  const buf = Buffer.from(String(body.audio || ''), 'base64');
+  if (buf.length > 3 * 1024 * 1024) throw new Error('Gravação grande demais');
+  const mime = String(body.mime || 'audio/wav').split(';')[0];
+  const ext = mime.includes('wav') ? 'wav' : mime.includes('mp4') ? 'm4a' : mime.includes('ogg') ? 'ogg' : 'webm';
+  const n = Math.max(1, Math.min(30, +body.n || 1));
+  const tipo = body.tipo === 'entrevista' ? 'entrevista' : 'repetir';
+  const nomeTipo = tipo === 'entrevista' ? 'Take an Interview' : 'Listen and Repeat';
+  const nomeArq = `${String(sessao.nome || 'aluno').replace(/[^\w]+/g, '_')}_${n}.${ext}`;
+
+  let transcricao = '';
+  if (buf.length > 1000 && env('OPENAI_API_KEY')) { try { transcricao = (await transcrever({ audio: body.audio, mime })).texto; } catch {} }
+  let pron = null;
+  if (body.modo === 'completo' && buf.length > 1000 && mime.includes('wav') && env('AZURE_SPEECH_KEY')) {
+    const ref = tipo === 'repetir' ? body.prompt : transcricao;
+    if (ref) { try { const p = await avaliarPronuncia({ audio: body.audio, referencia: ref, modo: tipo }); if (!p.vazio) pron = p; } catch {} }
+  }
+  const blocos = [bloco('heading_3', `🎙️ ${n} · ${nomeTipo}`), bloco('paragraph', 'Prompt: ' + cut(body.prompt, 1500))];
+  if (buf.length > 1000) {
+    const upId = await enviarArquivoNotion(buf, nomeArq, mime);
+    const tipoBloco = ['wav', 'm4a', 'ogg'].includes(ext) ? 'audio' : 'file';
+    blocos.push({ object: 'block', type: tipoBloco, [tipoBloco]: { type: 'file_upload', file_upload: { id: upId } } });
+  } else blocos.push(bloco('paragraph', '(sem áudio: microfone indisponível)'));
+  blocos.push(bloco('quote', 'Transcrição: ' + (transcricao || '—')));
+  if (pron) {
+    const erros = (pron.palavras || []).filter(w => w.erro && w.erro !== 'None').slice(0, 8).map(w => `${w.palavra} (${ERRO_PT[w.erro] || w.erro})`).join(', ');
+    blocos.push(bloco('paragraph', `Pronúncia (Azure, apoio para a Denise): ${pron.pronuncia}/100 · precisão ${pron.precisao ?? '—'} · fluência ${pron.fluencia ?? '—'} · entonação ${pron.entonacao ?? '—'}${erros ? ' · ' + erros : ''}`));
+  }
+  await notion(`/blocks/${id}/children`, 'PATCH', { children: blocos });
+  return { ok: true, transcricao };
+}
+
+/* ---------- Painel: Speaking aguardando avaliação da Denise ---------- */
+async function speakingPendentes() {
+  const q = await notion(`/databases/${idNotion('TOEFL_RESULTADOS_DB')}/query`, 'POST', {
+    filter: { and: [{ property: 'Correção', select: { equals: 'Aguardando correção' } }, { property: 'Modo', select: { equals: 'Simulado' } }, { property: 'Gravações (qtd)', number: { greater_than: 0 } }] },
+    sorts: [{ property: 'Data', direction: 'ascending' }], page_size: 50,
+  });
+  return { itens: q.results.map(p => ({ id: p.id, titulo: plain(p.properties['Resultado']), simulado: plain(p.properties['Simulado']), data: p.properties['Data'] && p.properties['Data'].date ? p.properties['Data'].date.start : null, url: linkNotion(p.id) })) };
+}
+async function speakingDe(body, sessao) {
+  const id = idLimpo(body.id);
+  const pg = await donoDe(id, sessao);
+  const grav = lerGravacoes(await todosBlocos(id));
+  return { titulo: plain(pg.properties['Resultado']), gravacoes: grav, url: linkNotion(id) };
+}
+async function avaliarSpeaking(body) {
+  const id = idLimpo(body.pageId);
+  const notas = (body.notas || []).map(x => ({ tipo: x.tipo === 'entrevista' ? 'entrevista' : 'repetir', nota: Math.max(0, Math.min(5, Math.round(+x.nota))) })).filter(x => !isNaN(x.nota));
+  if (!notas.length) throw new Error('Dê pelo menos uma nota');
+  const r = bandaSpeaking(notas.filter(x => x.tipo === 'repetir').map(x => x.nota), notas.filter(x => x.tipo === 'entrevista').map(x => x.nota));
+  const fmt = v => v == null ? '—' : String(Math.round(v * 10) / 10).replace('.', ',');
+  const resumo = `Listen and Repeat: média ${fmt(r.lr)}/5 · Take an Interview: média ${fmt(r.ent)}/5 · Banda de Speaking: ${fmt(r.banda)}`;
+  const fb = [cut(body.feedback || '', 1500), resumo].filter(Boolean).join('\n\n');
+  await notion(`/pages/${id}`, 'PATCH', { properties: {
+    'Speaking': { number: r.banda },
+    'L&R média (0–5)': { number: r.lr != null ? Math.round(r.lr * 10) / 10 : null },
+    'Interview média (0–5)': { number: r.ent != null ? Math.round(r.ent * 10) / 10 : null },
+    'Feedback Speaking': { rich_text: rich(fb) },
+    'Correção': { select: { name: 'Corrigido' } },
+  } });
+  const blocos = [bloco('heading_2', '✅ Avaliação do Speaking (Denise)'), bloco('paragraph', resumo), ...notas.map((x, i) => bloco('bulleted_list_item', `${i + 1}. ${x.tipo === 'entrevista' ? 'Interview' : 'Listen and Repeat'}: ${x.nota}/5`))];
+  if (body.feedback) blocos.push(bloco('quote', cut(body.feedback, 1900)));
+  try { await notion(`/blocks/${id}/children`, 'PATCH', { children: blocos }); } catch {}
+  return { ok: true, speaking: r.banda, lr: r.lr, ent: r.ent };
 }
 
 /* ---------- roteador ---------- */
@@ -594,9 +732,11 @@ module.exports = async (req, res) => {
     if (acao === 'pronuncia') return res.status(200).json(await avaliarPronuncia(body));
     if (acao === 'transcrever') return res.status(200).json(await transcrever(body));
     if (acao === 'corrigir') return res.status(200).json(await corrigir(body, sessao));
-    if (acao === 'painel' || acao === 'cadastrar') {
+    if (acao === 'gravacao') return res.status(200).json(await salvarGravacao(body, sessao));
+    if (['painel', 'cadastrar', 'speakingPendentes', 'speakingDe', 'avaliarSpeaking'].includes(acao)) {
       if (!sessao.professora) return res.status(403).json({ error: 'Área exclusiva da professora' });
-      return res.status(200).json(acao === 'painel' ? await painel() : await cadastrar(body));
+      const f = { painel, cadastrar, speakingPendentes, speakingDe, avaliarSpeaking }[acao];
+      return res.status(200).json(await f(body, sessao));
     }
     if (acao === 'detalhe') return res.status(200).json(await detalhe(body, sessao));
     if (acao === 'historico') {

@@ -89,17 +89,20 @@ Sem isso, o aluno ouve e baixa as gravações no resultado para mandar pelo What
 
 ---
 
-## Correção automática com IA (Writing e Speaking)
-Adicione na Vercel `OPENAI_API_KEY` (a mesma chave da OpenAI do seu app) e faça Redeploy.
-- Speaking: cada gravação é transcrita (Whisper). Listen and Repeat é comparado palavra por palavra com a frase; as respostas da entrevista recebem nota e comentário.
-- Writing: e-mail e discussão recebem nota de 1 a 6, comentário e até 5 correções.
-- No Notion, o resultado fica como **Corrigido pela IA**, com notas e feedbacks preenchidos. Você pode revisar e mudar para **Corrigido**.
-- Opcional: `OPENAI_MODEL` (padrão `gpt-4o-mini`) e `OPENAI_TRANSCRIBE_MODEL` (padrão `whisper-1`).
-Sem a chave, tudo continua funcionando e a correção fica com você.
+## Pontuação no padrão TOEFL iBT 2026
 
-## Avaliação de pronúncia (Azure AI Speech)
-Com `AZURE_SPEECH_KEY` e `AZURE_SPEECH_REGION` na Vercel (além da `OPENAI_API_KEY`), cada gravação do Speaking recebe notas de pronúncia, precisão, fluência e entonação, e o aluno vê palavra por palavra o que pronunciou errado ou pulou. As palavras para treinar podem ser ouvidas com a pronúncia correta. A nota de Speaking passa a considerar a pronúncia.
-Como criar: portal.azure.com → Criar um recurso → **Speech** → plano **Free F0** → depois de criado, abra **Chaves e Ponto de Extremidade** e copie a **Chave 1** e o **Local/Região** (ex.: `brazilsouth` ou `eastus`).
+- Cada seção recebe uma banda de **1 a 6** (passos de 0,5) com o nível **CEFR** (6 = C2, 5–5,5 = C1, 4–4,5 = B2, 3–3,5 = B1, 2–2,5 = A2, 1–1,5 = A1).
+- **Total** = média das quatro seções arredondada a 0,5 (só no Simulado completo). Também aparece o comparável na escala 0–120 da tabela de comparação da ETS.
+- Reading e Listening: estimativa pelos acertos (módulo 2 fácil limita a 4,0).
+- Writing: Build a Sentence (certo/errado) + Write an Email e Academic Discussion de 0 a 5 com o guia oficial (corrigidos pela IA; você pode revisar).
+- Speaking: Listen and Repeat e Take an Interview de 0 a 5 com o guia oficial.
+- O aluno vê o **Score Report**: acertos, Correct / Incorrect / Not answered / Needs rubric review, banda por seção com faixa provável, tabela por tarefa e mapa de respostas que leva a cada questão.
+
+## Speaking: Atividades x Simulados
+
+- **Atividades** (aba 🎯 Atividades): as respostas ficam gravadas no Notion, e o aluno ouve o próprio áudio e lê a **transcrição** para ver se fez sentido. Não há nota. Tudo fica em 💬 Feedbacks e gravações.
+- **Simulados** (aba 📝 Simulados): as gravações vão para você. No **Painel da professora → 🎙️ Speaking para avaliar**, ouça cada resposta, leia a transcrição (e a análise de pronúncia da Azure, se ativada), dê uma nota de 0 a 5 (passe o mouse no número para ver o critério) e escreva o feedback. A banda de Speaking e o total são calculados sozinhos e aparecem para o aluno.
+- A plataforma cria sozinha as colunas novas na base de resultados (Modo, Gravações, Build a Sentence, E-mail, Discussão, L&R média, Interview média, CEFR e Total 0–120).
 
 ## Áudios do Listening e do Speaking
 A plataforma escolhe o áudio nesta ordem:
@@ -127,4 +130,4 @@ Como cada tarefa é escrita no código (para referência):
 As alternativas são embaralhadas a cada tentativa.
 
 ## Sobre a nota
-Reading e Listening ganham uma nota **estimada** de 1 a 6 pelos acertos. Quem cai no módulo 2 fácil fica limitado a 4,0. Isso é uma aproximação, não a tabela oficial da ETS. Writing e Speaking ficam com a sua correção.
+Reading e Listening ganham uma nota **estimada** de 1 a 6 pelos acertos. Quem cai no módulo 2 fácil fica limitado a 4,0. Isso é uma aproximação: a prova real é adaptativa e escalada pela ETS.

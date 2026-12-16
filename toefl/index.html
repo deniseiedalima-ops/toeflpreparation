@@ -6,7 +6,7 @@
 <title>TOEFL iBT · English With Denise</title>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f0ede8;--card:#111;--ink:#111;--muted:#6b6660;--line:#dcd6cd;--orange:#ff6a00;--ok:#1f9d55;--bad:#d64545;--soft:#fff;}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -173,6 +173,119 @@ tr.fb td{background:#fff7f0;font-size:13px;color:#5a4636;border-bottom:1px solid
 .wchip{border:1.5px solid #d9ccff;background:#fff;border-radius:99px;padding:5px 12px;font:inherit;font-size:14px}
 .wchip:hover{border-color:#8b5cf6}
 .w-ok{color:#1f7a45}.w-med{color:#9a6400;background:#fff4d6;border-radius:3px}.w-bad{color:#b33;background:#fde4e4;border-radius:3px;font-weight:700}.w-om{color:#b33}
+/* ===== Modo prova: visual da prova oficial ===== */
+body.prova{background:#fff;color:#2b2b2b;font-family:'Roboto',Arial,sans-serif}
+body.prova .wrap{max-width:none;padding:0}
+body.prova h1,body.prova h2,body.prova h3{font-family:'Roboto',Arial,sans-serif;font-weight:700}
+.ets-bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px;background:#2c5d80;color:#fff;padding:8px 24px;min-height:60px;box-shadow:0 1px 0 rgba(0,0,0,.15)}
+.eb-left{flex:1;min-width:0;display:flex;flex-direction:column}
+.eb-sec{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.eb-sub{font-size:12px;opacity:.8}
+.eb-mid{flex:1;text-align:center;font-weight:500;font-size:17px;white-space:nowrap}
+.eb-right{flex:1;display:flex;justify-content:flex-end;align-items:center;gap:10px}
+.eb-timer{display:flex;flex-direction:column;align-items:center;font-variant-numeric:tabular-nums;font-weight:700;font-size:17px;line-height:1.15;min-width:70px}
+.eb-timer .low,#tb-timer.low{color:#ffd27a}
+.eb-link{background:none;border:0;color:#cfe3f1;font-size:11px;text-decoration:underline;cursor:pointer}
+.eb-btn{background:#fff;color:#2c5d80;border:0;border-radius:22px;padding:9px 24px;font-weight:700;font-size:14px;cursor:pointer}
+.eb-btn:disabled{opacity:.45;cursor:not-allowed}
+.eb-btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55);padding:8px 16px}
+.eb-prog{height:4px;background:#e3e9ee}.eb-prog i{display:block;height:100%;background:#6aa6d6;transition:width .3s}
+.ets-stage{max-width:1220px;margin:0 auto;padding:30px 36px 70px}
+.ets-directions{max-width:820px;margin:48px auto;padding:0 24px}
+.ets-directions h1{font-size:30px;color:#2b2b2b}
+.dir-sub{color:#6a6a6a;margin:6px 0 22px}
+.dir-text{font-size:17px;line-height:1.7;margin-bottom:14px}
+.dir-pt{background:#f3f7fa;border-left:4px solid #2c5d80;border-radius:6px;padding:14px 18px;font-size:14.5px;color:#3a4a55;margin-top:18px}
+body.prova .tasklabel{display:none}
+body.prova .qtitle{color:#3a3a3a;font-size:24px;margin:6px 0 26px}
+body.prova .passage{border-radius:4px;border-color:#d9d9d9;font-size:16px}
+body.prova .passage.academic{border:0;padding:0 8px 0 0}
+body.prova .q{border:0;padding:4px 0;background:transparent}
+body.prova .q .en{font-weight:700;font-size:17px;margin-bottom:14px;color:#2b2b2b}
+body.prova .opt{background:transparent;border:0;padding:9px 4px;font-size:16.5px;align-items:center;gap:14px}
+body.prova .opt:hover{background:#f4f7fa}
+body.prova .opt .l{width:24px;height:24px;border:2px solid #9a9a9a}
+body.prova .opt.sel{background:transparent}
+body.prova .opt.sel .l{border-color:#2c5d80;background:#2c5d80;box-shadow:inset 0 0 0 4px #fff}
+body.prova .split{grid-template-columns:1.15fr 1fr;gap:48px}
+body.prova .split>div:first-child{border-right:1px solid #e5e5e5;padding-right:40px}
+@media(max-width:760px){body.prova .split>div:first-child{border-right:0;padding-right:0}.ets-bar{flex-wrap:wrap;padding:8px 12px}.eb-mid{order:3;flex-basis:100%;font-size:14px}.ets-stage{padding:20px 16px 60px}}
+body.prova .audiobox{background:#f4f7fa;color:#2b2b2b;border:1px solid #dfe6ec;border-radius:8px}
+body.prova .audiobox .st{color:#6a6a6a}
+body.prova .audiobox .btn{background:#2c5d80;border-radius:22px}
+body.prova .resptime{border-color:#8c8c8c}
+body.prova .btn{background:#2c5d80;border-radius:22px}
+body.prova .btn.ghost{background:transparent;color:#2c5d80;border-color:#2c5d80}
+body.prova textarea{border-radius:4px;border-color:#bdbdbd;font-family:'Roboto',Arial,sans-serif}
+body.prova .post{border-left-color:#c9d6e0}
+body.prova .prof{border-left-color:#2c5d80}
+body.prova .av{border-color:#6f9ab8;background:#fff}
+body.prova .slot-b.cheio{background:#eef4f9;border-bottom-color:#2c5d80}
+body.prova .cw input{background:#f4f7fa;border-bottom-color:#2c5d80}
+.report{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin:14px 0}
+.rp-head{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;margin-bottom:14px}
+.rp-k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#2c5d80;font-weight:700}
+.rp-desc{margin-top:6px;font-size:15px;max-width:560px}
+.rp-total{flex:none;min-width:150px;text-align:center;background:#2c5d80;color:#fff;border-radius:14px;padding:12px 16px}
+.rp-total.pend{background:#eef2f5;color:#55636e}
+.rp-tk{font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+.rp-tn{font-family:'DM Serif Display',serif;font-size:46px;line-height:1.05}
+.rp-tc{display:inline-block;background:#fff;color:#2c5d80;font-weight:700;border-radius:99px;padding:1px 10px;font-size:13px}
+.rp-t120{font-size:12px;margin-top:6px;opacity:.9}
+.rp-table td{vertical-align:middle}
+.rp-band{font-family:'DM Serif Display',serif;font-size:28px}
+.rp-cefr{display:inline-block;background:#e8f0f6;color:#2c5d80;font-weight:700;border-radius:99px;padding:2px 10px;font-size:13px}
+.rp-pend{color:#8a6d1f;font-weight:500}
+.rp-foot{margin-top:12px}
+.transc{margin-top:8px;background:#f6f2ff;border-radius:10px;padding:8px 12px;font-size:14.5px}
+.iacard-w{border-left-color:#2c5d80;background:#f3f7fa}
+@media(max-width:600px){.rp-head{flex-direction:column}.rp-total{width:100%}}
+.avbox{margin:4px 0 14px}
+.avitem{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;background:#fcfbf9}
+.notas05{display:flex;gap:6px;margin-top:10px}
+.n05{width:42px;height:38px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font:inherit;font-weight:700;font-size:16px}
+.n05:hover{border-color:#2c5d80}.n05.on{background:#2c5d80;color:#fff;border-color:#2c5d80}
+.rubsel{margin-top:6px}
+.sr-top{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;margin-bottom:18px}
+.sr-kick{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#2c5d80;font-weight:700}
+.sr-title{font-family:'Roboto',system-ui,sans-serif;font-size:42px;font-weight:500;letter-spacing:-.02em;margin:10px 0 8px}
+.sr-lead{color:#5b6670;font-size:16.5px;max-width:640px}
+.sr-back{background:#2c5d80;color:#fff;border-radius:10px;padding:14px 22px;flex:none}
+.sr-card{background:#fff;border:1px solid #e3e7eb;border-radius:18px;padding:26px 28px;margin-bottom:18px;font-family:'Roboto',system-ui,sans-serif}
+.sr-sum{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
+.sr-big{font-size:58px;font-weight:700;color:#2c5d80;line-height:1}.sr-big span{font-size:24px;font-weight:400;color:#5b6670}
+.sr-bigl{color:#3d4750;margin-top:6px}
+.sr-chips{display:flex;gap:10px;flex-wrap:wrap}
+.sr-chip{min-width:118px;border-radius:12px;padding:10px 16px;border:1px solid;font-size:14px}
+.sr-chip b{display:block;font-size:28px}
+.sr-chip.c{background:#eef8ef;border-color:#b9dfbf;color:#1e6b35}.sr-chip.x{background:#fdf0f1;border-color:#f0c2c7;color:#9b2333}
+.sr-chip.na{background:#fff6e8;border-color:#f1d6a6;color:#8a5a12}.sr-chip.rv{background:#eef3fb;border-color:#c5d4ee;color:#2b4a86}
+.sr-total{display:flex;gap:26px;align-items:center;background:#2c5d80;color:#fff;border-radius:14px;padding:16px 22px;margin-top:20px}
+.sr-total .sr-bn,.sr-total .sr-bn small,.sr-total .sr-bm,.sr-total .sr-bl{color:#fff}.sr-total.pend{background:#f2f4f6;color:#5b6670}.sr-total.pend .sr-bn,.sr-total.pend .sr-bm{color:#5b6670}
+.sr-est{display:flex;gap:22px;margin:22px 0 14px;align-items:flex-start}.sr-est h3{font-family:'Roboto';font-weight:400;font-size:22px;flex:none}.sr-est p{color:#5b6670;font-size:14.5px;max-width:720px}
+.sr-bands{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.sr-band{background:#f5f7f9;border:1px solid #e3e7eb;border-radius:14px;padding:20px 24px}.sr-band.pend{background:#fafafa}
+.sr-bk{font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#3d4750}
+.sr-bn{font-size:40px;font-weight:700;color:#2c5d80;margin:4px 0}.sr-bn small{font-size:18px;font-weight:400;color:#5b6670}
+.sr-bl{color:#3d4750;margin-bottom:6px}.sr-bm{color:#5b6670;font-size:14px}
+.sr-tab{width:100%;border-collapse:collapse;margin-top:22px;font-size:15px}
+.sr-tab th{text-align:left;color:#5b6670;font-weight:500;font-size:13px;padding:10px 12px;border-bottom:1px solid #e3e7eb}
+.sr-tab td{padding:12px;border-bottom:1px solid #eef1f3;vertical-align:middle}
+.sr-sk{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#7b8690;font-weight:700;margin-bottom:3px}
+.sr-bar{display:block;height:8px;border-radius:99px;background:#eef1f3;min-width:120px}.sr-bar i{display:block;height:100%;border-radius:99px;background:#3f8a5a}
+.sr-rv{color:#2b4a86;font-size:14px}
+.sr-map{margin-top:22px}.sr-map h3{font-family:'Roboto';font-weight:400;font-size:20px;margin-bottom:8px}
+.sr-mrow{display:flex;gap:12px;align-items:flex-start;margin:8px 0}.sr-mrow .sr-sk{width:92px;flex:none;margin-top:8px}.sr-mrow>div{display:flex;flex-wrap:wrap;gap:6px}
+.sr-m{display:inline-flex;align-items:center;justify-content:center;width:34px;height:30px;border-radius:7px;font-size:13px;font-weight:700;text-decoration:none;border:1px solid}
+.sr-m.sm{width:14px;height:14px;vertical-align:middle;margin:0 2px 0 10px}
+.sr-m.ok{background:#eef8ef;border-color:#b9dfbf;color:#1e6b35}.sr-m.x{background:#fdf0f1;border-color:#f0c2c7;color:#9b2333}.sr-m.na{background:#fff6e8;border-color:#f1d6a6;color:#8a5a12}.sr-m.rv{background:#eef3fb;border-color:#c5d4ee;color:#2b4a86}
+.sr-sec{font-family:'Roboto',system-ui,sans-serif}.sr-h2{font-family:'Roboto';font-size:22px;font-weight:500;margin-bottom:10px}
+.sr-q{border:1px solid #e3e7eb;border-left:4px solid #ccc;border-radius:10px;padding:12px 14px;margin:10px 0;scroll-margin-top:16px}
+.sr-q.ok{border-left-color:#3f8a5a}.sr-q.x{border-left-color:#c0394b}.sr-q.na{border-left-color:#d79a2b}.sr-q.rub{border-left-color:#4a6fb5}
+.sr-q:target{box-shadow:0 0 0 3px #c5d4ee}
+.sr-qh{display:flex;gap:10px;align-items:center;margin-bottom:6px}.sr-qn{font-weight:700;color:#2c5d80;min-width:22px}.sr-qs{margin-left:auto;font-size:13px;font-weight:700}
+.sr-q.ok .sr-qs{color:#1e6b35}.sr-q.x .sr-qs{color:#9b2333}.sr-q.na .sr-qs{color:#8a5a12}.sr-q.rub .sr-qs{color:#2b4a86}
+.sr-qe{margin-bottom:6px}.sr-qa{font-size:14.5px}.sr-qa span{color:#7b8690;font-weight:700}.sr-qa.ok{color:#1e6b35}
+@media(max-width:700px){.sr-top{flex-direction:column}.sr-title{font-size:32px}.sr-est{flex-direction:column;gap:6px}.sr-tab td:nth-child(4),.sr-tab th:nth-child(4){display:none}}
 /* results */
 .bands{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}
 .band{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
@@ -216,13 +329,13 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
   </div>
   <div class="hero" style="padding:20px 22px">
     <h1 id="ola" style="font-size:26px">Hi!</h1>
-    <p>Comece pelos simulados de cada habilidade. Quando estiver confortável, faça o simulado completo.</p>
+    <p>Treine cada habilidade nas <b>Atividades</b>. Quando estiver confortável, faça o <b>Simulado</b> completo, com os tempos e a nota de 1 a 6 da prova de 2026.</p>
   </div>
   <div class="tabs">
-    <button class="tab on" data-pane="pane-skill">🎯 Por habilidade</button>
-    <button class="tab" data-pane="pane-full">📝 Simulados completos</button>
+    <button class="tab on" data-pane="pane-skill">🎯 Atividades</button>
+    <button class="tab" data-pane="pane-full">📝 Simulados</button>
     <button class="tab" data-pane="pane-data">📊 Meu desempenho</button>
-    <button class="tab" data-pane="pane-fb">💬 Feedbacks <span class="badge" id="fb-badge" style="display:none"></span></button>
+    <button class="tab" data-pane="pane-fb">💬 Feedbacks e gravações <span class="badge" id="fb-badge" style="display:none"></span></button>
     <button class="tab" data-pane="pane-prof" id="tab-prof" style="display:none">👩‍🏫 Painel</button>
   </div>
   <div id="pane-skill" class="pane on"></div>
@@ -234,35 +347,45 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 
 <!-- INTRO DA SEÇÃO -->
 <section id="screen-intro" class="screen">
-  <div class="brand" id="intro-brand"></div>
-  <div class="hero"><h1 id="intro-title"></h1><p id="intro-text"></p></div>
-  <div class="card" id="intro-body"></div>
-  <div class="nav"><button class="btn ghost" id="intro-voltar">✕ Sair do simulado</button><button class="btn" id="intro-go">Começar</button></div>
+  <div class="ets-bar">
+    <div class="eb-left"><span class="eb-sec" id="intro-brand"></span><span class="eb-sub">Directions</span></div>
+    <div class="eb-mid"></div>
+    <div class="eb-right"><button class="eb-btn ghost" id="intro-voltar" title="Sair e voltar ao início">Exit</button><button class="eb-btn" id="intro-go">Begin</button></div>
+  </div>
+  <div class="ets-directions">
+    <h1 id="intro-title"></h1>
+    <p class="dir-sub" id="intro-text"></p>
+    <div id="intro-body"></div>
+  </div>
 </section>
 
 <!-- PROVA -->
 <section id="screen-exam" class="screen">
-  <div class="topbar">
-    <div style="flex:1;min-width:0">
-      <div class="sec" id="tb-sec"></div><div class="sub" id="tb-sub"></div>
-      <div class="progress"><i id="tb-prog"></i></div>
+  <div class="ets-bar">
+    <div class="eb-left"><span class="eb-sec" id="tb-sec"></span><span class="eb-sub" id="tb-sub"></span></div>
+    <div class="eb-mid" id="tb-q"></div>
+    <div class="eb-right">
+      <div class="eb-timer"><span id="tb-timer">--:--</span><button class="eb-link" id="tb-hide">Hide Time</button></div>
+      <button class="eb-btn" id="btn-next">Next</button>
+      <button class="eb-btn ghost" id="btn-cancelar" title="Sair e voltar ao início">Exit</button>
     </div>
-    <div class="timer" id="tb-timer" style="margin-left:12px">--:--</div>
-    <button class="btn-sair" id="btn-cancelar" title="Cancelar e voltar ao início">✕ Sair</button>
   </div>
-  <div id="stage"></div>
-  <div class="nav"><button class="btn" id="btn-next">Próxima →</button></div>
+  <div class="eb-prog"><i id="tb-prog"></i></div>
+  <div id="stage" class="ets-stage"></div>
 </section>
 
 <!-- RESULTADO -->
 <section id="screen-result" class="screen">
-  <div class="brand">Resultado</div>
-  <h1 id="res-title" style="font-size:30px;margin:6px 0 2px"></h1>
-  <p class="note" id="res-sub"></p>
-  <div class="bands" id="res-bands"></div>
+  <div class="sr-top">
+    <div><div class="sr-kick">Score Report</div><h1 id="res-title" class="sr-title"></h1>
+    <p class="sr-lead">Every question is listed below with your answer and the correct answer. Use the answer map to jump to any question.</p>
+    <p class="note" id="res-sub"></p></div>
+    <button class="btn sr-back" id="btn-home-top">Back to practice</button>
+  </div>
+  <div id="res-bands"></div>
   <p class="note" id="res-envio"></p>
   <div id="res-body"></div>
-  <div class="nav"><button class="btn dark" id="btn-home">Voltar ao início</button></div>
+  <div class="nav"><button class="btn dark" id="btn-home">Back to practice</button></div>
 </section>
 
 </div>
@@ -705,7 +828,7 @@ const norm = s => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ').repl
 const fmt = s => { s = Math.max(0, Math.ceil(s)); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const contaPalavras = t => (t.trim().match(/\S+/g) || []).length;
-function show(id) { document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); window.scrollTo(0, 0); }
+function show(id) { document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); document.body.classList.toggle('prova', id === 'screen-exam' || id === 'screen-intro'); window.scrollTo(0, 0); }
 
 function sessao() { try { return JSON.parse(localStorage.getItem('toefl_sessao')) || null; } catch { return null; } }
 function aluno() { const s = sessao(); return s ? s.nome : ''; }
@@ -728,12 +851,33 @@ function itensDaSecao(sec, id) {
 function completoPronto(c) { return ORDEM.every(sec => c[sec] && itensDaSecao(sec, c[sec]) > 0); }
 
 /* Converte pontuação (0–1) em banda 1–6 (estimativa, não é tabela oficial ETS). */
+/* ---------- Pontuação no padrão TOEFL iBT 2026 ----------
+   Bandas de 1 a 6 (passos de 0,5); total = média das 4 seções arredondada a 0,5;
+   CEFR: 6 C2 · 5–5,5 C1 · 4–4,5 B2 · 3–3,5 B1 · 2–2,5 A2 · 1–1,5 A1.
+   A conversão acerto → banda é uma aproximação da EWD (a ETS não publica a tabela). */
+const bandaDePct = p => Math.min(6, Math.max(1, Math.round((1 + 5 * Math.max(0, Math.min(1, p))) * 2) / 2));
 function banda(p, caminho) {
-  const t = [[.95, 6], [.88, 5.5], [.8, 5], [.72, 4.5], [.64, 4], [.55, 3.5], [.45, 3], [.35, 2.5], [.25, 2], [.15, 1.5]];
-  let b = 1; for (const [c, v] of t) if (p >= c) { b = v; break; }
-  if (caminho === 'facil') b = Math.min(b, 4);   // módulo mais fácil limita a nota máxima
+  let b = bandaDePct(p);
+  if (caminho === 'facil') b = Math.min(b, 4);   // módulo 2 mais fácil limita a nota máxima, como na prova adaptativa
   return b;
 }
+const CEFR_DE = b => b == null ? '' : b >= 6 ? 'C2' : b >= 5 ? 'C1' : b >= 4 ? 'B2' : b >= 3 ? 'B1' : b >= 2 ? 'A2' : 'A1';
+const CEFR_TXT = {
+  C2: 'Usa o inglês com precisão e naturalidade, inclusive em temas acadêmicos complexos.',
+  C1: 'Entende textos e falas longos e complexos e se expressa com fluência, flexibilidade e precisão.',
+  B2: 'Entende as ideias principais de textos complexos e se comunica com clareza na maioria das situações acadêmicas.',
+  B1: 'Entende os pontos principais de temas familiares e se comunica em situações previsíveis.',
+  A2: 'Entende frases e expressões frequentes e se comunica em tarefas simples e rotineiras.',
+  A1: 'Entende e usa expressões básicas do dia a dia.',
+};
+// Tabela oficial de comparação da ETS (seções 0–30) e ponto médio do total 0–120
+const COMP_030 = {
+  reading: { 6: '29–30', 5.5: '27–28', 5: '24–26', 4.5: '22–23', 4: '18–21', 3.5: '12–17', 3: '6–11', 2.5: '4–5', 2: '3', 1.5: '2', 1: '0–1' },
+  listening: { 6: '28–30', 5.5: '26–27', 5: '22–25', 4.5: '20–21', 4: '17–19', 3.5: '13–16', 3: '9–12', 2.5: '6–8', 2: '4–5', 1.5: '2–3', 1: '0–1' },
+  speaking: { 6: '28–30', 5.5: '27', 5: '25–26', 4.5: '23–24', 4: '20–22', 3.5: '18–19', 3: '16–17', 2.5: '13–15', 2: '10–12', 1.5: '5–9', 1: '0–4' },
+  writing: { 6: '29–30', 5.5: '27–28', 5: '24–26', 4.5: '21–23', 4: '17–20', 3.5: '15–16', 3: '13–14', 2.5: '11–12', 2: '7–10', 1.5: '3–6', 1: '0–2' },
+};
+const COMP_120 = { 6: 117, 5.5: 110, 5: 101, 4.5: 90, 4: 79, 3.5: 65, 3: 51, 2.5: 39, 2: 29, 1.5: 18, 1: 6 };
 const media05 = arr => Math.round((arr.reduce((a, b) => a + b, 0) / arr.length) * 2) / 2;
 
 /* =====================================================================
@@ -786,7 +930,7 @@ async function urlVoz(texto, voz) {
     let cache = null;
     try { cache = await caches.open('toefl-voz-v1'); const hit = await cache.match(req); if (hit) return URL.createObjectURL(await hit.blob()); } catch {}
     const r = await fetch(`${API}?acao=voz`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ texto, voz, token: (sessao() || {}).token }) });
-    if (!r.ok) throw new Error('voz indisponível');
+    if (!r.ok || !/audio/.test(r.headers.get('content-type') || '')) throw new Error('voz indisponível');
     const blob = await r.blob();
     try { if (cache) await cache.put(req, new Response(blob, { headers: { 'Content-Type': 'audio/mpeg' } })); } catch {}
     return URL.createObjectURL(blob);
@@ -908,19 +1052,31 @@ function iniciar(modo, ref) {
   mostrarIntroSecao();
 }
 
+const DIRECOES = {
+  reading: 'In this section, you will answer questions to demonstrate how well you understand written English. There are three types of tasks: Complete the Words, Read in Daily Life and Read an Academic Passage.',
+  listening: 'In this section, you will answer questions to demonstrate how well you understand spoken English. There are four types of tasks: Listen and Choose a Response, Listen to a Conversation, Listen to an Announcement and Listen to an Academic Talk.',
+  writing: 'In this section, you will demonstrate how well you can write in English. There are three types of tasks: Build a Sentence, Write an Email and Write for an Academic Discussion.',
+  speaking: 'In this section, you will demonstrate how well you can speak in English. There are two types of tasks: Listen and Repeat and Take an Interview.',
+};
 function mostrarIntroSecao() {
   const { sec, id } = state.secoes[state.iSec];
   const cfg = SECOES[sec]; const s = BANCO[sec][id];
-  $('intro-brand').textContent = state.modo === 'completo' ? `${state.titulo} · Seção ${state.iSec + 1} de 4` : 'Simulado por habilidade';
-  $('intro-title').textContent = `${cfg.emoji} ${cfg.nome}`;
-  $('intro-text').textContent = s.titulo + (cfg.tempo ? ` · ${Math.round(cfg.tempo / 60)} minutos` : '');
+  const sim = state.modo === 'completo';
+  $('intro-brand').textContent = sim ? `${state.titulo} · Section ${state.iSec + 1} of 4` : `Atividade · ${s.titulo}`;
+  $('intro-title').textContent = `${cfg.nome} Section`;
+  $('intro-text').textContent = cfg.tempo ? `Time: about ${Math.round(cfg.tempo / 60)} minutes` : 'Time: about 8 minutes';
   const tipos = [...new Set((s.modulos ? [...s.modulos.base, ...(s.modulos.dificil || []), ...(s.modulos.facil || [])] : s.itens).map(b => b.tipo))];
-  let html = '<p style="margin-bottom:10px"><b>Nesta seção:</b></p><ul style="padding-left:20px;margin-bottom:12px">' + tipos.map(t => `<li>${TIPOS[t].nome}</li>`).join('') + '</ul>';
-  if (s.modulos) html += '<p class="note">Seção adaptativa: a segunda parte fica mais difícil ou mais fácil de acordo com o seu desempenho na primeira. Não dá para voltar para a questão anterior.</p>';
-  if (sec === 'listening') html += `<p class="note mt">🎧 Use fone de ouvido. Cada áudio pode ser ouvido ${OUVIR_MAX[state.modo]}x.</p>`;
-  if (sec === 'writing') html += '<p class="note">O e-mail e o post da discussão têm tempo próprio (7 e 10 min) e passam sozinhos quando o tempo acaba.</p>';
-  if (sec === 'speaking') html += '<p class="note">🎙️ O navegador vai pedir acesso ao microfone. A gravação começa sozinha depois do áudio.</p>';
+  let html = `<p class="dir-text">${DIRECOES[sec]}</p>`;
+  if (s.modulos) html += '<p class="dir-text">This section is adaptive. Your performance in the first module determines the difficulty of the second module. You cannot return to a previous question.</p>';
+  html += '<div class="dir-pt"><b>Nesta seção:</b> ' + tipos.map(t => TIPOS[t].nome).join(' · ') + '.';
+  if (sec === 'listening') html += ` Use fone de ouvido. Cada áudio pode ser ouvido ${OUVIR_MAX[state.modo]}x${sim ? ', como na prova' : ''}.`;
+  if (sec === 'writing') html += ' O e-mail (7 min) e o post da discussão (10 min) têm tempo próprio e avançam sozinhos quando o tempo acaba.';
+  if (sec === 'speaking') html += sim
+    ? ' O áudio toca e a gravação começa sozinha, como na prova. <b>Suas gravações vão para a Denise avaliar</b> com os critérios oficiais (0 a 5 por resposta).'
+    : ' O navegador vai pedir o microfone. <b>Suas respostas ficam gravadas</b>, com a transcrição, para você ouvir e conferir se fez sentido.';
+  html += '</div>';
   $('intro-body').innerHTML = html;
+  $('intro-voltar').title = sim ? 'Sair do simulado' : 'Sair da atividade';
   show('screen-intro');
 }
 
@@ -996,13 +1152,14 @@ function renderTela() {
   pararAudio();
   const tela = state.telas[state.iTela]; const tipo = TIPOS[tela.tipo]; const b = tela.b;
   const cfg = SECOES[state.sec];
-  $('tb-sec').textContent = `${cfg.emoji} ${cfg.nome}` + (state.secDados.modulos ? ` · Módulo ${state.modulo === 'base' ? 1 : 2}` : '');
-  $('tb-sub').textContent = `${tipo.nome} · ${state.iTela + 1} de ${state.telas.length}`;
+  $('tb-sec').textContent = cfg.nome + (state.secDados.modulos ? ` · Module ${state.modulo === 'base' ? 1 : 2}` : '');
+  $('tb-sub').textContent = tipo.nome;
+  $('tb-q').textContent = `Question ${state.iTela + 1} of ${state.telas.length}`;
   $('tb-prog').style.width = (state.iTela / state.telas.length * 100) + '%';
   state.fimTarefa = b.tempo && (tela.tipo === 'email' || tela.tipo === 'discussao') ? Date.now() + b.tempo * 1000 : null;
   state.resp = {}; state.ouvidas = 0;
   const btn = $('btn-next'); btn.disabled = false;
-  btn.textContent = (state.iTela === state.telas.length - 1) ? 'Concluir parte →' : 'Próxima →';
+  btn.textContent = 'Next';
   const st = $('stage');
   let h = `<div class="tasklabel">${tipo.nome}</div>`;
 
@@ -1073,16 +1230,19 @@ function renderTela() {
       $('ab-play').style.display = 'none'; $('ab-st').textContent = 'Ouvindo...';
       await tocar(item.audio, item.texto, rep ? 'nova' : 'echo');
       if (state.cancelado || !$('ab-st')) return;
-      $('ab-st').innerHTML = '<span class="rec"><i></i> Gravando — fale agora</span> <button class="btn sm ghost" id="ab-stop" style="margin-left:8px">Terminei</button>';
+      const simul = state.modo === 'completo';
+      $('ab-st').innerHTML = '<span class="rec"><i></i> Recording — speak now</span>' + (simul ? '' : ' <button class="btn sm ghost" id="ab-stop" style="margin-left:8px">Terminei</button>');
       $('rt-mic').classList.add('on');
-      $('ab-stop').onclick = () => state.pararGravacao && state.pararGravacao();
+      if ($('ab-stop')) $('ab-stop').onclick = () => state.pararGravacao && state.pararGravacao();
       const blob = await gravar(seg, r => { const t = $('rt-t'); if (t && r >= 0) t.textContent = '00:00:' + String(r).padStart(2, '0'); });
       if (state.cancelado || !$('rt-mic')) return;
       state.resp.blob = blob; state.resp.prompt = item.texto;
       if ($('rt-mic')) $('rt-mic').classList.remove('on');
       if ($('ab-st')) $('ab-st').textContent = '✅ Resposta gravada.';
       btn.disabled = false;
+      if (state.modo === 'completo') setTimeout(() => { if (!state.cancelado && state.telas[state.iTela] === tela) avancar(false); }, 1200);
     };
+    if (state.modo === 'completo') setTimeout(() => { const b = $('ab-play'); if (b && b.style.display !== 'none' && state.telas[state.iTela] === tela) b.click(); }, 900);
   }
 }
 
@@ -1147,17 +1307,17 @@ function coletarTela() {
     const faltas = [...b.texto.matchAll(CW_RE)];
     document.querySelectorAll('#stage .cw input').forEach((inp, k) => {
       const [, pre, falta] = faltas[k];
-      R.itens.push({ tipo: tela.tipo, nome, ok: norm(inp.value) === norm(falta), enunciado: pre + '___', dada: pre + (inp.value || '___'), correta: pre + falta, modulo: state.modulo });
+      R.itens.push({ tipo: tela.tipo, nome, ok: norm(inp.value) === norm(falta), enunciado: pre + '___', dada: pre + (inp.value || '___'), correta: pre + falta, branco: !inp.value, modulo: state.modulo });
     });
   } else if (tela.q || tela.tipo === 'resposta') {
     const q = tela.q || { enunciado: `"${b.transcricao}"`, opcoes: b.opcoes, correta: b.correta };
     const d = state.resp[0];
-    R.itens.push({ tipo: tela.tipo, nome, ok: d === q.correta, enunciado: q.enunciado, dada: d == null ? '(em branco)' : q.opcoes[d], correta: q.opcoes[q.correta], modulo: state.modulo });
+    R.itens.push({ tipo: tela.tipo, nome, ok: d === q.correta, enunciado: q.enunciado, dada: d == null ? '(em branco)' : q.opcoes[d], correta: q.opcoes[q.correta], branco: d == null, modulo: state.modulo });
   } else if (tela.tipo === 'frase') {
     const escolhas = state.slots.map(i => i == null ? null : b.opcoes[i]);
     const certas = [b.resposta, ...(b.alternativas || [])];
     const ok = certas.some(c => c.length === escolhas.length && c.every((w, i) => norm(w) === norm(escolhas[i])));
-    R.itens.push({ tipo: tela.tipo, nome, ok, enunciado: b.contexto, dada: escolhas.some(x => x) ? fraseMontada(b, escolhas) : '(em branco)', correta: fraseMontada(b, b.resposta) });
+    R.itens.push({ tipo: tela.tipo, nome, ok, enunciado: b.contexto, dada: escolhas.some(x => x) ? fraseMontada(b, escolhas) : '(em branco)', correta: fraseMontada(b, b.resposta), branco: !escolhas.some(x => x) });
   } else if (tela.tipo === 'email' || tela.tipo === 'discussao') {
     const txt = ($('txt') && $('txt').value) || '';
     R.textos.push({ tipo: tela.tipo, nome, prompt: tela.tipo === 'email' ? b.situacao : b.professor, texto: txt, palavras: contaPalavras(txt) });
@@ -1213,55 +1373,116 @@ function porTipo(itens) {
   return m;
 }
 
+let REL = null;   // resultado em exibição (score report)
 async function finalizar() {
-  const res = state.resultados;
-  const bandas = ORDEM.filter(s => res[s] && res[s].banda != null).map(s => res[s].banda);
-  const geral = bandas.length ? media05(bandas) : null;
+  const res = state.resultados; const modo = state.modo; const simul = modo === 'completo';
   const registro = {
-    data: new Date().toLocaleDateString('pt-BR'), quando: Date.now(), simulado: state.titulo, simId: state.simId, modo: state.modo,
+    data: new Date().toLocaleDateString('pt-BR'), quando: Date.now(), simulado: state.titulo, simId: state.simId, modo,
     reading: res.reading ? res.reading.banda : null, listening: res.listening ? res.listening.banda : null,
-    geralParcial: geral,
-    porTipo: porTipo(Object.values(res).flatMap(r => r.itens)),
+    geralParcial: null, porTipo: porTipo(Object.values(res).flatMap(r => r.itens)),
   };
   salvarHistorico(registro);
+  REL = { res, modo, titulo: state.titulo, bandas: {}, pend: {} };
+  ORDEM.forEach(s => { if (res[s] && res[s].banda != null) REL.bandas[s] = res[s].banda; });
+  if (res.writing) REL.pend.writing = IA_ATIVA ? '⏳ Being scored...' : 'Rated by Denise';
+  if (res.speaking) REL.pend.speaking = simul ? '⏳ Being rated by Denise' : 'Practice · no score (listen + transcript)';
 
   $('res-title').textContent = state.titulo;
   $('res-sub').textContent = `${aluno()} · ${registro.data}`;
-  let b = '';
-  ORDEM.forEach(s => {
-    const r = res[s]; if (!r) return;
-    if (r.banda != null) b += `<div class="band"><div class="n">${r.banda.toFixed(1)}</div><div class="k">${SECOES[s].nome}</div><div class="s">${r.acertos}/${r.total} acertos${r.caminho && r.caminho !== 'base' ? ' · módulo ' + (r.caminho === 'dificil' ? 'difícil' : 'fácil') : ''}</div></div>`;
-    else b += `<div class="band" id="band-${s}"><div class="n">⏳</div><div class="k">${SECOES[s].nome}</div><div class="s">${IA_ATIVA ? 'corrigindo com IA...' : 'correção da Denise'}</div></div>`;
-  });
-  if (state.modo === 'completo' && geral != null) b = `<div class="band main"><div class="n">${geral.toFixed(1)}</div><div class="k">Geral (parcial)</div><div class="s">média de Reading e Listening</div></div>` + b;
-  $('res-bands').innerHTML = b;
+  atualizarRelatorio();
 
-  let h = '<div class="card"><p class="note">As notas de 1 a 6 são uma <b>estimativa</b> com base nos seus acertos, não a tabela oficial da ETS. ' + (IA_ATIVA ? 'Writing e Speaking são corrigidos pela IA e podem ser revisados pela Denise.' : 'Writing e Speaking são corrigidos pela Denise.') + '</p></div>';
+  let h = '', qn = 0;
   ORDEM.forEach(s => {
     const r = res[s]; if (!r) return;
-    h += `<div class="card"><h2 style="font-size:22px;margin-bottom:8px">${SECOES[s].emoji} ${SECOES[s].nome}</h2>`;
-    const pt = porTipo(r.itens);
-    Object.entries(pt).forEach(([n, v]) => { const p = Math.round(v.a / v.t * 100); h += `<div class="bar"><span class="nm">${esc(n)}</span><span class="tr"><i style="width:${p}%"></i></span><span class="pc">${v.a}/${v.t}</span></div>`; });
-    const erros = r.itens.filter(i => !i.ok);
-    if (erros.length) {
-      h += `<details class="mt"><summary style="cursor:pointer;font-weight:700">Onde você errou (${erros.length})</summary>`;
-      erros.forEach(i => h += `<div class="rev"><div class="note">${esc(i.nome)}</div><div>${esc(i.enunciado)}</div><div><span class="bad">Você:</span> ${esc(i.dada)}</div><div><span class="ok">Certo:</span> ${esc(i.correta)}</div></div>`);
-      h += '</details>';
-    } else if (r.itens.length) h += '<p class="mt" style="color:var(--ok);font-weight:700">Tudo certo nas questões objetivas! 🎉</p>';
-    r.textos.forEach(t => h += `<div class="mt"><b>${esc(t.nome)}</b> <span class="note">· ${t.palavras} palavras</span><div class="passage mt" style="font-size:15px">${esc(t.texto) || '<span class="note">(em branco)</span>'}</div></div>`);
+    h += `<div class="card sr-sec" id="rv-${s}"><h2 class="sr-h2">${SECOES[s].emoji} ${SECOES[s].nome}</h2>`;
+    r.itens.forEach(i => {
+      qn++; const st = i.branco ? 'na' : i.ok ? 'ok' : 'x';
+      h += `<div class="sr-q ${st}" id="q-${qn}"><div class="sr-qh"><span class="sr-qn">${qn}</span><span class="note">${esc(i.nome)}</span><span class="sr-qs">${st === 'ok' ? '✓ Correct' : st === 'x' ? '✗ Incorrect' : '– Not answered'}</span></div>
+        <div class="sr-qe">${esc(i.enunciado)}</div>
+        <div class="sr-qa"><span>Your answer:</span> ${esc(i.dada)}</div>${i.ok ? '' : `<div class="sr-qa ok"><span>Correct answer:</span> ${esc(i.correta)}</div>`}</div>`;
+    });
+    r.textos.forEach((t, ti) => h += `<div class="sr-q rub" id="rb-${s}-${ti}"><div class="sr-qh"><span class="sr-qn">✎</span><b>${esc(t.nome)}</b><span class="sr-qs">${t.palavras} words · rubric review</span></div>${t.prompt ? `<div class="sr-qe">${esc(t.prompt)}</div>` : ''}<div class="passage" style="font-size:15px">${esc(t.texto) || '<span class="note">(em branco)</span>'}</div></div>`);
+    if (s === 'writing') h += '<div id="wr-ia"></div>';
     if (r.gravacoes.length) {
-      h += '<p class="mt"><b>Suas gravações</b></p>';
+      h += `<p class="note mt" id="grav-status">${simul ? '📨 Enviando suas gravações para a Denise avaliar...' : '💾 Salvando suas respostas e preparando a transcrição...'}</p>`;
       r.gravacoes.forEach((g, gi) => {
-        if (g.blob) { const url = URL.createObjectURL(g.blob); h += `<div class="rev"><div class="note">${esc(g.nome)} · "${esc(g.prompt)}"</div><audio controls src="${url}" style="width:100%;margin-top:6px"></audio><a href="${url}" download="${esc(chaveAluno().replace(/[@ .]/g, '_'))}_speaking_${gi + 1}.${(g.blob.type || '').includes('wav') ? 'wav' : 'webm'}" class="note">⬇ baixar</a></div>`; }
-        else h += `<div class="rev note">${esc(g.nome)} · sem gravação (microfone indisponível)</div>`;
+        const url = g.blob ? URL.createObjectURL(g.blob) : null;
+        h += `<div class="sr-q rub" id="rg-${gi}"><div class="sr-qh"><span class="sr-qn">🎙</span><span class="note">${gi + 1}. ${esc(g.nome)}</span><span class="sr-qs">${simul ? 'rated by Denise' : 'practice · no score'}</span></div><div class="sr-qe">${esc(g.prompt)}</div>`;
+        h += url ? `<audio controls src="${url}" style="width:100%"></audio>` : '<div class="note">sem gravação (microfone indisponível)</div>';
+        if (!simul) h += `<div class="transc" id="tr-${gi}"><span class="note">Transcrevendo...</span></div>`;
+        h += '</div>';
       });
     }
     h += '</div>';
   });
   $('res-body').innerHTML = h;
   show('screen-result');
-  enviar(registro, res);
+  enviar(registro, res, modo);
 }
+
+const NIVEL = b => b >= 6 ? 'Proficient' : b >= 5 ? 'Advanced' : b >= 4 ? 'Upper intermediate' : b >= 3 ? 'Intermediate' : b >= 2 ? 'Elementary' : 'Beginner';
+const faixa = b => { const lo = Math.max(1, b - 0.5), hi = Math.min(6, b + 0.5); return `${n1(lo)}–${n1(hi)}`; };
+function contagem(itens) { let c = 0, x = 0, na = 0; itens.forEach(i => i.branco ? na++ : i.ok ? c++ : x++); return { c, x, na, t: itens.length }; }
+function cardSecao(s) {
+  const r = REL.res[s], b = REL.bandas[s];
+  const head = `<div class="sr-bk">${SECOES[s].nome}</div>`;
+  if (b == null) return `<div class="sr-band pend">${head}<div class="sr-bn">—</div><div class="sr-bl">${esc(REL.pend[s] || '')}</div><div class="sr-bm">${s === 'speaking' ? 'Rated against the official rubrics (0–5 per response).' : 'Rated against the official rubrics (0–5 per task).'}</div></div>`;
+  const k = contagem(r.itens);
+  let meta;
+  if (s === 'reading' || s === 'listening') {
+    const pct = k.t ? Math.round(k.c / k.t * 100) : 0;
+    meta = `${pct}% on ${k.t} scored questions · likely range ${faixa(b)} · ${k.t >= 30 ? 'medium' : 'low'} confidence` + (r.caminho === 'facil' ? ' · easier module 2 (max 4)' : '');
+  } else meta = s === 'writing' ? 'Build a Sentence + Email + Academic Discussion, rubric-based' : 'Listen and Repeat + Interview, rated by Denise';
+  return `<div class="sr-band">${head}<div class="sr-bn">${n1(b)} <small>of 6</small></div><div class="sr-bl">${NIVEL(b)} · CEFR ${CEFR_DE(b)}</div><div class="sr-bm">${meta}</div></div>`;
+}
+function relatorioHTML() {
+  const secs = ORDEM.filter(s => REL.res[s]);
+  const todos = secs.flatMap(s => REL.res[s].itens);
+  const k = contagem(todos);
+  const rub = secs.reduce((n, s) => n + REL.res[s].textos.length + REL.res[s].gravacoes.length, 0);
+  const pct = k.t ? Math.round(k.c / k.t * 100) : 0;
+  const completo = REL.modo === 'completo';
+  const prontas = secs.filter(s => REL.bandas[s] != null);
+  const total = completo && prontas.length === 4 ? media05(prontas.map(s => REL.bandas[s])) : null;
+  let h = '<div class="sr-card">';
+  h += `<div class="sr-sum"><div>${k.t ? `<div class="sr-big">${k.c}<span> / ${k.t}</span></div><div class="sr-bigl">scored questions correct (${pct}%)</div>` : `<div class="sr-big">${rub}</div><div class="sr-bigl">responses for rubric review</div>`}</div>
+    <div class="sr-chips"><div class="sr-chip c"><b>${k.c}</b>Correct</div><div class="sr-chip x"><b>${k.x}</b>Incorrect</div><div class="sr-chip na"><b>${k.na}</b>Not answered</div><div class="sr-chip rv"><b>${rub}</b>Needs rubric review</div></div></div>`;
+  if (completo) h += total != null
+    ? `<div class="sr-total"><div><div class="sr-bk" style="color:#fff">Total score</div><div class="sr-bn">${n1(total)} <small>of 6</small></div></div><div><div class="sr-bl">${NIVEL(total)} · CEFR ${CEFR_DE(total)}</div><div class="sr-bm">≈ ${COMP_120[total]} on the 0–120 scale · average of the four sections, rounded to the nearest 0.5</div></div></div>`
+    : `<div class="sr-total pend"><div><div class="sr-bk">Total score</div><div class="sr-bn">…</div></div><div class="sr-bm">Appears when Writing and Speaking are rated (average of the four sections, rounded to 0.5).</div></div>`;
+  h += `<div class="sr-est"><h3>Estimated band</h3><p>An estimate from your accuracy on scored questions, read through ETS's published band concordance; not an ETS score. The real sections are adaptive and scaled by ETS. Writing and Speaking are rated against the official rubrics.</p></div>`;
+  h += `<div class="sr-bands">${secs.map(cardSecao).join('')}</div>`;
+  // tabela por tarefa
+  h += '<table class="sr-tab"><tr><th>Task</th><th>Answered</th><th>Correct</th><th></th></tr>';
+  secs.forEach(s => {
+    const r = REL.res[s]; let first = true;
+    const lab = () => { const t = first ? `<div class="sr-sk">${SECOES[s].nome}</div>` : ''; first = false; return t; };
+    const grupos = {};
+    r.itens.forEach(i => (grupos[i.nome] = grupos[i.nome] || []).push(i));
+    Object.entries(grupos).forEach(([n, arr]) => {
+      const c = contagem(arr); const p = Math.round(c.c / c.t * 100);
+      h += `<tr><td>${lab()}${esc(n)}</td><td>${c.t - c.na} / ${c.t}</td><td>${c.c} / ${c.t}</td><td><span class="sr-bar"><i style="width:${p}%"></i></span></td></tr>`;
+    });
+    const rubricas = {};
+    r.textos.forEach(t => rubricas[t.nome] = (rubricas[t.nome] || 0) + 1);
+    r.gravacoes.forEach(g => rubricas[g.nome] = (rubricas[g.nome] || 0) + 1);
+    Object.entries(rubricas).forEach(([n, q]) => h += `<tr><td>${lab()}${esc(n)}</td><td>${q} / ${q}</td><td colspan="2" class="sr-rv">${s === 'speaking' && REL.modo !== 'completo' ? 'Practice · listen + transcript' : 'Needs rubric review'}</td></tr>`);
+  });
+  h += '</table>';
+  // mapa de respostas
+  let qn = 0; h += '<div class="sr-map"><h3>Answer map</h3>';
+  secs.forEach(s => {
+    const r = REL.res[s]; if (!r.itens.length && !r.textos.length && !r.gravacoes.length) return;
+    h += `<div class="sr-mrow"><span class="sr-sk">${SECOES[s].nome}</span><div>`;
+    r.itens.forEach(i => { qn++; h += `<a href="#q-${qn}" class="sr-m ${i.branco ? 'na' : i.ok ? 'ok' : 'x'}">${qn}</a>`; });
+    r.textos.forEach((t, ti) => h += `<a href="#rb-${s}-${ti}" class="sr-m rv" title="${esc(t.nome)}">✎</a>`);
+    r.gravacoes.forEach((g, gi) => h += `<a href="#rg-${gi}" class="sr-m rv" title="${esc(g.nome)}">🎙</a>`);
+    h += '</div></div>';
+  });
+  h += '<div class="note" style="margin-top:6px"><span class="sr-m ok sm"></span> correct <span class="sr-m x sm"></span> incorrect <span class="sr-m na sm"></span> not answered <span class="sr-m rv sm"></span> rubric review</div></div>';
+  return h + '</div>';
+}
+function atualizarRelatorio() { if (REL) $('res-bands').innerHTML = relatorioHTML(); }
 
 async function subirAudio(blob, nome) {
   if (!CLOUDINARY_CLOUD || !CLOUDINARY_PRESET || !blob) return null;
@@ -1272,26 +1493,21 @@ async function subirAudio(blob, nome) {
   } catch { return null; }
 }
 
-async function enviar(registro, res) {
+async function enviar(registro, res, modo) {
   const st = $('res-envio'); st.textContent = 'Enviando resultado para a Denise...';
   const secoes = {};
   for (const s of ORDEM) {
     const r = res[s]; if (!r) continue;
-    const grav = [];
-    for (let i = 0; i < r.gravacoes.length; i++) {
-      const g = r.gravacoes[i];
-      grav.push({ nome: g.nome, prompt: g.prompt, url: await subirAudio(g.blob, `${chaveAluno().replace(/ /g, '_')}_${state.simId}_${i + 1}`) });
-    }
+    const grav = r.gravacoes.map(g => ({ nome: g.nome, prompt: g.prompt }));
     secoes[s] = { titulo: r.titulo, banda: r.banda ?? null, acertos: r.acertos, total: r.total, caminho: r.caminho,
       porTipo: porTipo(r.itens), erros: r.itens.filter(i => !i.ok).map(i => `${i.nome}: ${i.enunciado} → ${i.dada} (certo: ${i.correta})`),
       textos: r.textos.map(t => ({ nome: t.nome, prompt: t.prompt, texto: t.texto, palavras: t.palavras })), gravacoes: grav };
   }
-  const payload = { simulado: state.titulo, simId: state.simId, modo: state.modo, geral: registro.geralParcial, duracaoMin: Math.round((Date.now() - state.inicio) / 60000), secoes };
+  const payload = { simulado: registro.simulado, simId: registro.simId, modo, geral: null, qtdGravacoes: res.speaking ? res.speaking.gravacoes.length : 0, duracaoMin: Math.round((Date.now() - state.inicio) / 60000), secoes };
   try {
     const env = await api('enviar', payload);
     st.textContent = '✓ Resultado enviado para a Denise.';
-    const temProducao = Object.values(res).some(r => r.textos.length || r.gravacoes.some(g => g.blob));
-    if (IA_ATIVA && env.pageId && temProducao) corrigirComIA(env.pageId, res);
+    if (env.pageId) posEnvio(env.pageId, res, modo);
   } catch (e) {
     try { const f = JSON.parse(localStorage.getItem('toefl_fila_' + chaveAluno())) || []; f.push(payload); localStorage.setItem('toefl_fila_' + chaveAluno(), JSON.stringify(f.slice(-10))); } catch {}
     st.textContent = (e.expirada ? '⚠ Sua sessão expirou. Saia e entre de novo com o Google: o resultado será enviado automaticamente.' : '⚠ Não foi possível enviar agora. Vou tentar de novo quando você voltar à plataforma.') + (Object.values(res).some(r => r.gravacoes.length) ? ' Baixe suas gravações e mande para a Denise pelo WhatsApp.' : '');
@@ -1322,7 +1538,7 @@ function renderHome() {
   $('pane-skill').querySelectorAll('.slot:not(:disabled)').forEach(b => b.onclick = () => iniciar('habilidade', { sec: b.dataset.sec, id: b.dataset.id }));
 
   // completos
-  h = '<p class="note" style="margin-bottom:14px">Reading → Listening → Writing → Speaking, na ordem e com os tempos da prova oficial (cerca de 1h30). Separe um momento sem interrupções e use fone de ouvido.</p><div class="grid">';
+  h = '<p class="note" style="margin-bottom:14px">Reading → Listening → Writing → Speaking, na ordem e com os tempos da prova oficial (cerca de 1h30). Você recebe o Score Report com banda de 1 a 6, nível CEFR e o total comparável de 0 a 120. O Speaking é avaliado pela Denise.</p><div class="grid">';
   COMPLETOS.forEach(c => {
     const ok = completoPronto(c); const u = ultimoResultado(c.id);
     h += `<button class="slot big" ${ok ? '' : 'disabled'} data-id="${c.id}"><div><div class="t">${esc(c.titulo)}</div>${c.demo ? '<span class="tag">demo</span>' : ''}</div>
@@ -1458,7 +1674,7 @@ function renderDados() {
     if (r.atual != null && r.anterior != null && r.atual !== r.anterior) delta = r.atual > r.anterior ? `<span class="up">▲ ${n1(r.atual - r.anterior)}</span>` : `<span class="down">▼ ${n1(r.anterior - r.atual)}</span>`;
     const pct = r.atual != null ? (r.atual - 1) / 5 * 100 : 0;
     return `<div class="sk" style="--c:${c}"><div class="sk-h">${SECOES[sec].emoji} ${SECOES[sec].nome}</div>
-      <div class="sk-n">${n1(r.atual)} ${delta}</div>
+      <div class="sk-n">${n1(r.atual)} ${delta}${r.atual != null ? ` <span class="rp-cefr" style="vertical-align:middle">${CEFR_DE(r.atual)}</span>` : ''}</div>
       <div class="sk-bar"><i style="width:${pct}%"></i>${meta != null ? `<b style="left:${(meta - 1) / 5 * 100}%"></b>` : ''}</div>
       <div class="sk-s">${sub}</div></div>`;
   }).join('') + '</div>';
@@ -1526,83 +1742,58 @@ async function carregarConfig() {
 }
 const blobBase64 = blob => new Promise((ok, erro) => { const fr = new FileReader(); fr.onload = () => ok(String(fr.result).split(',')[1] || ''); fr.onerror = erro; fr.readAsDataURL(blob); });
 
-async function corrigirComIA(pageId, res) {
-  const box = document.createElement('div'); box.className = 'card iacard'; box.id = 'ia-box';
-  box.innerHTML = '<div class="ia-h">🤖 Correção automática</div><p id="ia-st">Preparando...</p><div class="progress light"><i id="ia-prog"></i></div>';
-  $('res-body').prepend(box);
-  const st = t => { const e = $('ia-st'); if (e) e.textContent = t; };
-  const textos = [], repetir = [], entrevista = [];
-  ORDEM.forEach(sec => { const r = res[sec]; if (!r) return; r.textos.forEach(t => textos.push({ nome: t.nome, prompt: t.prompt, texto: t.texto })); });
-  const grav = ORDEM.flatMap(sec => res[sec] ? res[sec].gravacoes : []);
-  try {
-    for (let i = 0; i < grav.length; i++) {
-      const g = grav[i];
-      st(`Ouvindo suas gravações (${i + 1} de ${grav.length})...`);
-      $('ia-prog').style.width = Math.round((i / (grav.length + 1)) * 100) + '%';
-      let ouvido = '', pron = null, b64 = null;
-      if (g.blob) {
-        b64 = await blobBase64(g.blob);
-        try { ouvido = (await api('transcrever', { audio: b64, mime: g.blob.type })).texto; } catch (e) { if (/OPENAI|desligada/.test(e.message)) throw e; }
-        const ref = g.tipo === 'repetir' ? g.prompt : ouvido;
-        if (PRONUNCIA_ATIVA && (g.blob.type || '').includes('wav') && ref) {
-          st(`Avaliando sua pronúncia (${i + 1} de ${grav.length})...`);
-          try { const p = await api('pronuncia', { audio: b64, referencia: ref, modo: g.tipo }); if (!p.vazio) pron = p; } catch (e) { console.warn('pronúncia', e); }
-        }
+/* Depois de salvar o resultado: envia as gravações (Notion) e corrige o Writing */
+async function posEnvio(pageId, res, modo) {
+  const simul = modo === 'completo';
+  const S = res.speaking, W = res.writing;
+  const temGravSim = !!(simul && S && S.gravacoes.length);
+  if (S && S.gravacoes.length) {
+    const st = t => { const e = $('grav-status'); if (e) e.innerHTML = t; };
+    let ok = 0;
+    for (let i = 0; i < S.gravacoes.length; i++) {
+      const g = S.gravacoes[i];
+      st(`${simul ? '📨' : '💾'} Enviando gravação ${i + 1} de ${S.gravacoes.length}...`);
+      try {
+        const r = await api('gravacao', { pageId, audio: g.blob ? await blobBase64(g.blob) : '', mime: g.blob ? g.blob.type : 'audio/wav', n: i + 1, tipo: g.tipo, prompt: g.prompt, modo });
+        ok++;
+        const el = $('tr-' + i);
+        if (el && REL && REL.res === res) el.innerHTML = r.transcricao ? `<b>O que você disse:</b> “${esc(r.transcricao)}”` : '<span class="note">Transcrição indisponível no momento.</span>';
+      } catch (e) {
+        const el = $('tr-' + i); if (el) el.innerHTML = '<span class="note">⚠ Não foi possível salvar esta gravação. Baixe pelo player e mande para a Denise.</span>';
       }
-      if (g.tipo === 'repetir') repetir.push({ frase: g.prompt, ouvido, pron });
-      else entrevista.push({ pergunta: g.prompt, resposta: ouvido, pron });
     }
-    st(textos.length ? 'Corrigindo seus textos e respostas...' : 'Avaliando suas respostas...');
-    $('ia-prog').style.width = '90%';
-    const c = await api('corrigir', { pageId, textos, repetir, entrevista });
-    box.innerHTML = correcaoHTML(c);
-    [['writing', c.writing], ['speaking', c.speaking]].forEach(([sec, v]) => {
-      const el = $('band-' + sec); if (el && v != null) el.innerHTML = `<div class="n">${n1(v)}</div><div class="k">${SECOES[sec].nome}</div><div class="s">corrigido pela IA</div>`;
-    });
-    setTimeout(carregarHistoricoRemoto, 1500);
-  } catch (e) {
-    box.innerHTML = `<div class="ia-h">🤖 Correção automática</div><p class="note">Não foi possível corrigir automaticamente agora (${esc(e.message)}). Suas respostas já estão com a Denise e você recebe o feedback na aba 💬 Feedbacks.</p>`;
-    ['writing', 'speaking'].forEach(sec => { const el = $('band-' + sec); if (el) el.querySelector('.s').textContent = 'correção da Denise'; });
+    st(simul
+      ? `✓ ${ok} de ${S.gravacoes.length} gravações enviadas para a Denise. Ela avalia cada resposta de 0 a 5 com os critérios oficiais, e a nota de Speaking aparece em 💬 Feedbacks.`
+      : `✓ ${ok} respostas salvas. Ouça cada uma e confira a transcrição: o que você quis dizer ficou claro? Elas também ficam em 💬 Feedbacks e gravações.`);
   }
+  if (W && (W.textos.length || W.itens.length)) {
+    const build = porTipo(W.itens)['Build a Sentence'];
+    if (IA_ATIVA) {
+      try {
+        const c = await api('corrigir', { pageId, textos: W.textos.map(t => ({ nome: t.nome, prompt: t.prompt, texto: t.texto })), build: build ? { a: build.a, t: build.t } : null, speakingPendente: temGravSim });
+        if (REL && REL.res === res) {
+          if (c.writing != null) REL.bandas.writing = c.writing; else REL.pend.writing = 'Rated by Denise';
+          atualizarRelatorio();
+          const box = $('wr-ia'); if (box) box.innerHTML = correcaoWritingHTML(c);
+        }
+      } catch (e) { if (REL && REL.res === res) { REL.pend.writing = 'Rated by Denise'; atualizarRelatorio(); } }
+    }
+  }
+  setTimeout(carregarHistoricoRemoto, 1500);
 }
 
-function correcaoHTML(c) {
-  let h = '<div class="ia-h">🤖 Correção automática</div><p class="note" style="margin-bottom:10px">Feita por inteligência artificial com os critérios do TOEFL. A Denise pode revisar e ajustar a sua nota.</p>';
-  h += '<div class="bands" style="margin:8px 0 4px">';
-  if (c.writing != null) h += `<div class="band"><div class="n">${n1(c.writing)}</div><div class="k">Writing</div></div>`;
-  if (c.speaking != null) h += `<div class="band"><div class="n">${n1(c.speaking)}</div><div class="k">Speaking</div></div>`;
-  h += '</div>';
+function correcaoWritingHTML(c) {
+  let h = '<div class="fbb iacard-w"><div class="fbb-h">🤖 Correção do Writing · guia oficial (0 a 5 por tarefa)</div>';
+  if (c.build) h += `<div class="mt">Build a Sentence: <b>${c.build.a}/${c.build.t}</b> corretas</div>`;
   (c.textos || []).forEach(t => {
-    h += `<div class="fbb"><div class="fbb-h">✍️ ${esc(t.nome)} · ${n1(t.banda)}</div><div class="fbb-t">${esc(t.comentario)}</div>`;
+    h += `<div class="mt"><b>${esc(t.nome)}: ${t.nota}/5</b><div class="fbb-t">${esc(t.comentario)}</div>`;
     if (t.correcoes && t.correcoes.length) h += '<div class="corr">' + t.correcoes.map(x => `<div><s>${esc(x.original)}</s> → <b>${esc(x.correto)}</b><span class="note"> · ${esc(x.explicacao)}</span></div>`).join('') + '</div>';
     h += '</div>';
   });
   if (c.dicaWriting) h += `<p class="dica">👉 ${esc(c.dicaWriting)}</p>`;
-  if (c.pronuncia) {
-    const m = (k, n) => c.pronuncia[k] != null ? `<div class="pm"><b>${c.pronuncia[k]}</b><small>${n}</small><i style="width:${c.pronuncia[k]}%"></i></div>` : '';
-    h += `<div class="fbb pron"><div class="fbb-h">🗣️ Sua pronúncia</div><div class="pmetrics">${m('pronuncia', 'Geral')}${m('precisao', 'Precisão')}${m('fluencia', 'Fluência')}${m('entonacao', 'Entonação')}</div>`;
-    if ((c.palavrasTreinar || []).length) h += `<div class="note" style="margin:10px 0 6px">Palavras para treinar (toque para ouvir a pronúncia certa):</div><div class="wchips">${c.palavrasTreinar.map(w => `<button class="wchip" data-w="${esc(w.palavra)}">🔊 ${esc(w.palavra)}</button>`).join('')}</div>`;
-    h += '</div>';
-  }
-  if ((c.repetir || []).length) {
-    h += `<div class="fbb"><div class="fbb-h">🔁 Listen and Repeat · ${Math.round((c.precisaoRepeticao || 0) * 100)}% de precisão</div>`;
-    c.repetir.forEach(x => h += `<div class="rep"><span class="pct ${x.precisao >= 0.8 ? 'bom' : x.precisao >= 0.5 ? 'medio' : 'ruim'}">${Math.round(x.precisao * 100)}%</span><div><div>${x.pron && x.pron.palavras.length ? palavrasPron(x.pron.palavras) : esc(x.frase)}</div><div class="note">Você disse: “${esc(x.ouvido || '—')}”${x.pron ? ` · pronúncia <b>${x.pron.pronuncia}</b>` : ''}</div></div></div>`);
-    h += '</div>';
-  }
-  (c.entrevista || []).forEach((e, i) => h += `<div class="fbb"><div class="fbb-h">🎙️ Pergunta ${i + 1} · ${n1(e.banda)}</div><div class="note" style="margin-bottom:4px">${esc(e.pergunta)}</div><div class="fbb-t">${esc(e.comentario)}</div><details><summary class="note">Ver o que você disse</summary><p class="note">“${esc(e.resposta || '—')}”</p></details></div>`);
-  if (c.dicaSpeaking) h += `<p class="dica">👉 ${esc(c.dicaSpeaking)}</p>`;
-  if (((c.repetir || []).length || (c.entrevista || []).length) && !c.pronuncia) h += '<p class="note mt">A IA avalia o Speaking pela transcrição da sua fala. Pronúncia e entonação são avaliadas pela Denise.</p>';
-  if (c.pronuncia) h += '<p class="note mt">Legenda: <span class="w-ok">verde</span> boa pronúncia · <span class="w-med">amarelo</span> pode melhorar · <span class="w-bad">vermelho</span> pronúncia errada · <s>riscado</s> você pulou a palavra.</p>';
-  return h;
+  if (c.writing != null) h += `<p class="mt">Banda de Writing: <b>${n1(c.writing)}</b> (${CEFR_DE(c.writing)})</p>`;
+  return h + '<p class="note mt">Correção feita por IA com os critérios oficiais. A Denise pode revisar.</p></div>';
 }
-function palavrasPron(palavras) {
-  return palavras.filter(w => w.erro !== 'Insertion').map(w => {
-    if (w.erro === 'Omission') return `<s class="w-om" title="você pulou esta palavra">${esc(w.palavra)}</s>`;
-    const cls = w.erro === 'Mispronunciation' || (w.nota != null && w.nota < 60) ? 'w-bad' : (w.nota != null && w.nota < 80) ? 'w-med' : 'w-ok';
-    return `<span class="${cls}" title="${w.nota != null ? 'nota ' + w.nota : ''}">${esc(w.palavra)}</span>`;
-  }).join(' ');
-}
-document.addEventListener('click', e => { const b = e.target.closest('.wchip'); if (b) tocar(null, b.dataset.w); });
 
 /* =====================================================================
    FEEDBACKS DA DENISE
@@ -1617,26 +1808,28 @@ function marcarFeedbacksVistos() {
   $('fb-badge').style.display = 'none';
 }
 function renderFeedbacks() {
-  const lista = comFeedback(); const vistos = fbVistos();
-  const novos = lista.filter(r => !vistos.has(fbChave(r))).length;
+  const lista = (histRemoto || []).filter(r => r.feedback || r.feedbackWriting || r.feedbackSpeaking || r.gravacoes > 0); const vistos = fbVistos();
+  const novosFb = comFeedback();
+  const novos = novosFb.filter(r => !vistos.has(fbChave(r))).length;
   const bd = $('fb-badge'); bd.textContent = novos; bd.style.display = novos ? '' : 'none';
   if (!histRemoto) { $('pane-fb').innerHTML = '<div class="card center"><p style="font-size:34px">💬</p><p>Carregando seus feedbacks...</p></div>'; return; }
   const pend = histRemoto.filter(r => r.correcao === 'Aguardando correção');
   let h = '';
   if (pend.length) h += `<div class="card pendente"><b>⏳ Aguardando correção da Denise</b><ul>${pend.map(r => `<li>${esc(r.simulado)} <span class="note">· ${esc(r.data)}</span></li>`).join('')}</ul><p class="note">Você recebe o feedback aqui assim que a correção for feita.</p></div>`;
   if (!lista.length) {
-    h += '<div class="card center"><p style="font-size:34px">💬</p><p>Nenhum feedback ainda.</p><p class="note mt">Quando a Denise corrigir seu Writing e seu Speaking, os comentários dela aparecem aqui.</p></div>';
+    h += '<div class="card center"><p style="font-size:34px">💬</p><p>Nenhum feedback ou gravação ainda.</p><p class="note mt">Aqui ficam os comentários da Denise e as suas respostas gravadas no Speaking, com a transcrição.</p></div>';
     $('pane-fb').innerHTML = h; return;
   }
   lista.forEach((r, i) => {
-    const novo = !vistos.has(fbChave(r));
+    const temFb = !!(r.feedback || r.feedbackWriting || r.feedbackSpeaking);
+    const novo = temFb && !vistos.has(fbChave(r));
     const notas = [['Writing', r.writing], ['Speaking', r.speaking], ['Geral', r.notaFinal]].filter(([, v]) => v != null)
       .map(([k, v]) => `<span class="nota"><small>${k}</small>${n1(v)}</span>`).join('');
     const bloco = (ic, tit, t) => t ? `<div class="fbb"><div class="fbb-h">${ic} ${tit}</div><div class="fbb-t">${esc(t)}</div></div>` : '';
     h += `<div class="card fbcard">
-      <div class="fb-top"><div><b style="font-size:17px">${esc(r.simulado)}</b> ${novo ? '<span class="tag">novo</span>' : ''}<div class="note">${esc(r.data)}</div></div><div class="notas">${notas}</div></div>
+      <div class="fb-top"><div><b style="font-size:17px">${esc(r.simulado)}</b> ${novo ? '<span class="tag">novo</span>' : ''}${!temFb && r.gravacoes ? '<span class="tag" style="background:#efe9ff;color:#5b3fb5">🎧 prática gravada</span>' : ''}<div class="note">${esc(r.data)}</div></div><div class="notas">${notas}</div></div>
       ${bloco('✍️', 'Writing', r.feedbackWriting)}${bloco('🎙️', 'Speaking', r.feedbackSpeaking)}${bloco('💬', 'Comentário geral', r.feedback)}
-      <button class="btn ghost sm mt" data-det="${esc(r.id)}" data-i="${i}">📄 Ver o que eu escrevi e gravei</button>
+      <button class="btn ghost sm mt" data-det="${esc(r.id)}" data-i="${i}">${r.gravacoes ? '🎧 Ouvir minhas respostas e ver a transcrição' : '📄 Ver o que eu escrevi'}</button>
       <div class="det" id="det-${i}"></div></div>`;
   });
   $('pane-fb').innerHTML = h;
@@ -1648,7 +1841,7 @@ function renderFeedbacks() {
       const d = await api('detalhe', { id: b.dataset.det });
       let x = '';
       d.textos.forEach(t => x += `<div class="fbb mine"><div class="fbb-h">${esc(t.titulo)}</div>${t.prompt ? `<div class="note" style="margin-bottom:6px">${esc(t.prompt)}</div>` : ''}<div class="fbb-t">${esc(t.texto) || '<span class="note">(em branco)</span>'}</div></div>`);
-      if (d.gravacoes.length) x += '<div class="fbb mine"><div class="fbb-h">🎙️ Suas gravações</div>' + d.gravacoes.map(g => `<div style="margin:6px 0"><div class="note">${esc(g.descricao)}</div>${g.url ? `<audio controls preload="none" src="${esc(g.url)}" style="width:100%"></audio>` : '<span class="note">gravação enviada pelo WhatsApp</span>'}</div>`).join('') + '</div>';
+      if (d.gravacoes.length) x += '<div class="fbb mine"><div class="fbb-h">🎙️ Suas respostas gravadas</div>' + d.gravacoes.map((g, gi) => `<div class="rev"><div class="note">${gi + 1}. ${esc(g.titulo)}</div><div style="margin:2px 0 6px"><b>${esc(g.prompt)}</b></div>${g.url ? `<audio controls preload="none" src="${esc(g.url)}" style="width:100%"></audio>` : '<span class="note">sem áudio</span>'}<div class="transc"><b>O que você disse:</b> “${esc(g.transcricao || '—')}”</div></div>`).join('') + '<p class="note mt">Ouça e compare com a transcrição: o que você quis dizer ficou claro? As palavras saíram como você pretendia?</p></div>';
       box.innerHTML = x || '<p class="note mt">Este simulado não tem textos nem gravações.</p>';
       box.dataset.ok = '1';
     } catch (e) { box.innerHTML = `<p class="note mt">⚠ ${esc(e.message)}</p>`; }
@@ -1660,7 +1853,7 @@ function renderFeedbacks() {
    PAINEL DA PROFESSORA (só aparece para quem tem "Professora" marcado no Notion)
    ===================================================================== */
 const dataBR = d => d ? new Date(d).toLocaleDateString('pt-BR', { timeZone: 'America/Fortaleza' }) : '—';
-const COR_CORR = { 'Aguardando correção': '#b7791f', 'Corrigido pela IA': '#2f6fde', 'Corrigido': '#1f9d55', 'Só objetivas': '#8a847c' };
+const COR_CORR = { 'Aguardando correção': '#b7791f', 'Corrigido pela IA': '#2f6fde', 'Corrigido': '#1f9d55', 'Prática (sem nota)': '#7c5cc4', 'Só objetivas': '#8a847c' };
 async function carregarPainel() {
   const el = $('pane-prof');
   el.innerHTML = '<div class="card center"><p class="note">Carregando o painel...</p></div>';
@@ -1682,6 +1875,7 @@ async function carregarPainel() {
     <div class="chip big"><b>${aguardando.length}</b> para corrigir</div>
     <div class="chip big"><b>${ia.length}</b> corrigidos pela IA (revisar)</div>
   </div>
+  <div class="card" id="prof-speak"><h2 style="font-size:22px;margin-bottom:6px">🎙️ Speaking para avaliar</h2><p class="note">Carregando...</p></div>
   <div class="card" id="prof-form" style="display:none">
     <h2 style="font-size:22px;margin-bottom:4px">Cadastrar aluno</h2>
     <p class="note" style="margin-bottom:12px">O aluno já entra liberado (Ativo). Use o mesmo Gmail que ele vai usar para entrar.</p>
@@ -1701,12 +1895,86 @@ async function carregarPainel() {
   h += '</div>';
   h += `<div class="card"><h2 style="font-size:20px;margin-bottom:8px">🎓 Alunos</h2><div style="overflow-x:auto"><table><tr><th>Aluno</th><th>Gmail</th><th>Status</th><th>Turma</th><th>Meta</th><th>Último acesso</th><th></th></tr>` + d.alunos.map(a => `<tr><td>${esc(a.nome)}</td><td>${esc(a.email || '')}</td><td>${esc(a.status)}</td><td>${esc(a.turma || '—')}</td><td>${n1(a.meta)}</td><td>${dataBR(a.ultimo)}</td><td><a href="${esc(a.url)}" target="_blank" rel="noopener">abrir ↗</a></td></tr>`).join('') + '</table></div></div>';
   el.innerHTML = h;
+  carregarSpeakingPendentes();
   $('prof-novo').onclick = () => { const f = $('prof-form'); f.style.display = f.style.display === 'none' ? '' : 'none'; if (f.style.display === '') $('pf-nome').focus(); };
   $('pf-salvar').onclick = async () => {
     const msg = $('pf-msg'); msg.textContent = 'Salvando...';
     try {
       await api('cadastrar', { nome: $('pf-nome').value, email: $('pf-email').value, turma: $('pf-turma').value, meta: $('pf-meta').value.replace(',', '.'), dataProva: $('pf-data').value });
       msg.textContent = '✓ Aluno cadastrado'; setTimeout(carregarPainel, 900);
+    } catch (e) { msg.textContent = '⚠ ' + e.message; }
+  };
+}
+
+
+/* ---------- Avaliação do Speaking pela Denise (guias oficiais 0–5) ---------- */
+const RUB_LR = {
+  5: 'Repete a frase exatamente; totalmente inteligível.',
+  4: 'Mantém o sentido com pequenas mudanças (1–2 palavras trocadas ou omitidas, pronúncia um pouco imprecisa). Pode se autocorrigir.',
+  3: 'Perde ou distorce boa parte da frase; repete só uma parte e preenche o resto com erros.',
+  2: 'Só um fragmento, com poucas palavras e baixa inteligibilidade.',
+  1: 'Tentativa quase irreconhecível; a maior parte é ininteligível ou falta.',
+  0: 'Sem resposta, ininteligível, não é inglês ou frases decoradas sem relação.',
+};
+const RUB_INT = {
+  5: 'Responde plenamente, tema bem desenvolvido; fala clara, fluente e bem ritmada; gramática e vocabulário precisos e variados.',
+  4: 'Responde com clareza e elaboração adequada; ritmo quase sempre estável, pausas pequenas; linguagem suficiente, conectores limitados.',
+  3: 'No tema, mas com pouca elaboração ou clareza; pausas e hesitações frequentes; vocabulário e gramática limitados reduzem a precisão.',
+  2: 'Tenta responder, mas pouco conectado e sem elaboração; sentido difícil de entender; linguagem muito limitada.',
+  1: 'Mal aborda a pergunta; palavras ou frases soltas; quase tudo ininteligível.',
+  0: 'Sem resposta, ininteligível, não é inglês ou frases decoradas sem relação.',
+};
+async function carregarSpeakingPendentes() {
+  const box = $('prof-speak'); if (!box) return;
+  let d;
+  try { d = await api('speakingPendentes', {}); } catch (e) { box.innerHTML = `<h2 style="font-size:22px;margin-bottom:6px">🎙️ Speaking para avaliar</h2><p class="note">⚠ ${esc(e.message)}</p>`; return; }
+  let h = '<h2 style="font-size:22px;margin-bottom:4px">🎙️ Speaking para avaliar</h2><p class="note" style="margin-bottom:10px">Simulados com gravações esperando a sua nota (0 a 5 por resposta, guia oficial). A banda de Speaking e o total são calculados sozinhos.</p>';
+  if (!d.itens.length) h += '<p>Nada para avaliar agora. 🎉</p>';
+  d.itens.forEach(it => h += `<div class="prow"><div><b>${esc(it.titulo)}</b><div class="note">${dataBR(it.data)}</div></div><button class="btn sm" data-av="${esc(it.id)}">Avaliar</button></div><div class="avbox" id="av-${esc(it.id)}"></div>`);
+  box.innerHTML = h;
+  box.querySelectorAll('[data-av]').forEach(b => b.onclick = () => abrirAvaliacao(b.dataset.av));
+}
+async function abrirAvaliacao(id) {
+  const box = $('av-' + id); if (!box) return;
+  if (box.dataset.aberto) { box.innerHTML = ''; delete box.dataset.aberto; return; }
+  box.dataset.aberto = '1'; box.innerHTML = '<p class="note">Carregando as gravações...</p>';
+  let d;
+  try { d = await api('speakingDe', { id }); } catch (e) { box.innerHTML = `<p class="note">⚠ ${esc(e.message)}</p>`; return; }
+  const notas = {};
+  let h = `<p class="note" style="margin:6px 0 10px"><a href="${esc(d.url)}" target="_blank" rel="noopener">Abrir no Notion ↗</a></p>`;
+  d.gravacoes.forEach((g, i) => {
+    const rub = g.tipo === 'entrevista' ? RUB_INT : RUB_LR;
+    h += `<div class="avitem" data-i="${i}">
+      <div class="note">${g.n}. ${g.tipo === 'entrevista' ? 'Take an Interview' : 'Listen and Repeat'}</div>
+      <div style="margin:2px 0 6px"><b>${esc(g.prompt)}</b></div>
+      ${g.url ? `<audio controls preload="none" src="${esc(g.url)}" style="width:100%"></audio>` : '<div class="note">sem áudio</div>'}
+      <div class="transc"><b>Transcrição:</b> “${esc(g.transcricao || '—')}”</div>
+      ${g.pronuncia ? `<div class="note" style="margin-top:4px">${esc(g.pronuncia)}</div>` : ''}
+      <div class="notas05">${[0, 1, 2, 3, 4, 5].map(n => `<button class="n05" data-n="${n}" title="${esc(rub[n])}">${n}</button>`).join('')}</div>
+      <div class="note rubsel" id="rub-${id}-${i}">Escolha uma nota de 0 a 5.</div>
+    </div>`;
+  });
+  h += `<label class="note" style="display:block;margin-top:12px">Feedback para o aluno (aparece em 💬 Feedbacks)</label>
+    <textarea id="avfb-${id}" style="min-height:110px" placeholder="Ex.: Ótima fluência! Na entrevista, desenvolva mais com um exemplo pessoal..."></textarea>
+    <div class="nav" style="justify-content:flex-start;align-items:center"><button class="btn" id="avok-${id}">Salvar avaliação</button><span class="note" id="avmsg-${id}"></span></div>`;
+  box.innerHTML = h;
+  box.querySelectorAll('.avitem').forEach(item => {
+    const i = +item.dataset.i; const g = d.gravacoes[i]; const rub = g.tipo === 'entrevista' ? RUB_INT : RUB_LR;
+    item.querySelectorAll('.n05').forEach(b => b.onclick = () => {
+      notas[i] = { tipo: g.tipo, nota: +b.dataset.n };
+      item.querySelectorAll('.n05').forEach(x => x.classList.toggle('on', x === b));
+      $(`rub-${id}-${i}`).textContent = `${b.dataset.n}/5 · ${rub[b.dataset.n]}`;
+    });
+  });
+  $('avok-' + id).onclick = async () => {
+    const msg = $('avmsg-' + id);
+    const faltam = d.gravacoes.length - Object.keys(notas).length;
+    if (faltam > 0 && !confirm(`Faltam ${faltam} respostas sem nota. Salvar só com as que você avaliou?`)) return;
+    msg.textContent = 'Salvando...';
+    try {
+      const r = await api('avaliarSpeaking', { pageId: id, notas: Object.values(notas), feedback: $('avfb-' + id).value });
+      msg.textContent = `✓ Speaking: banda ${n1(r.speaking)} (${CEFR_DE(r.speaking)}). O aluno já vê em 💬 Feedbacks.`;
+      setTimeout(carregarSpeakingPendentes, 1800);
     } catch (e) { msg.textContent = '⚠ ' + e.message; }
   };
 }
@@ -1771,7 +2039,9 @@ function cancelarSimulado(semPerguntar) {
 }
 $('intro-go').onclick = comecarSecao;
 $('btn-next').onclick = () => avancar(false);
+$('tb-hide').onclick = () => { const t = $('tb-timer'); const esc_ = t.style.visibility === 'hidden'; t.style.visibility = esc_ ? '' : 'hidden'; $('tb-hide').textContent = esc_ ? 'Hide Time' : 'Show Time'; };
 $('btn-home').onclick = () => { pararAudio(); renderHome(); show('screen-home'); setTimeout(carregarHistoricoRemoto, 1500); };
+$('btn-home-top').onclick = () => $('btn-home').click();
 window.addEventListener('beforeunload', e => { if ($('screen-exam').classList.contains('on')) { e.preventDefault(); e.returnValue = ''; } });
 if ('speechSynthesis' in window) speechSynthesis.getVoices();
 carregarConfig();
